@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>מצגת: תרחישים משולבים ושליטה מרחוק — תקשוב יישומי כיתה י׳</title>
+<meta name="description" content="מצגת לשיעור 11 בפרויקט הסיכום: תרחישים, מסך מצב, טלפון וסדר עדיפות.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@400;700;900&family=Heebo:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="matzeget-engine.css">
+<style>
+  /* תרשימים ותצלומי מסך רחבים: מוצגים שלמים */
+  .mz-img{flex:0 0 52%;background:#fff;align-items:center;justify-content:center;border:1px solid var(--line,#e2d8c1)}
+  .mz-img img{object-fit:contain;height:auto;max-height:100%}
+  .cover .mz-img{flex:0 0 46%;border:0}
+</style>
+</head>
+<body>
+<header class="topbar">
+  <nav class="crumbs"><a href="https://moti-lerner-proyektim.github.io/">לומדים בעצמי</a><span>›</span><a href="./">תקשוב יישומי י׳</a><span>›</span><a href="14-bait-chacham-arduino.html">פרויקט סיכום — בית חכם משולב</a><span>›</span><a href="14-11-shiur.html">שיעור 11</a><span>›</span><span>מצגת</span></nav>
+  <div class="site-name">תרחישים משולבים ושליטה מרחוק</div>
+</header>
+
+<main class="mz">
+  <div class="mz-stage" id="mzStage"></div>
+  <div class="mz-bar">
+    <div class="mz-nav"><button id="mzPrev" aria-label="השקף הקודם" title="הקודם (→)"></button><button id="mzNext" class="next" aria-label="הבא" title="הבא (←)"></button></div>
+    <div class="mz-dots" id="mzDots"></div>
+    <span class="mz-count" id="mzCount"></span>
+    <div class="mz-tools"><button id="mzTts" aria-label="הקראה" title="הקראת השקף"></button><button id="mzRestart" aria-label="מההתחלה" title="מההתחלה"></button><button id="mzFull" aria-label="מסך מלא" title="מסך מלא"></button></div>
+  </div>
+  <div class="mz-hint">חיצים במקלדת או רווח למעבר · כל לחיצה על "הבא" חושפת את הנקודה הבאה · המקום שלכם נשמר</div>
+</main>
+
+<script>
+window.MATZEGET = {
+ "id": "y10-14-11",
+ "title": "תרחישים משולבים ושליטה מרחוק",
+ "slides": [
+  {
+   "type": "cover",
+   "kick": "פרויקט סיכום · שיעור 11",
+   "title": "תרחישים משולבים ושליטה מרחוק",
+   "lead": "עכשיו הבקרים עובדים יחד: אש, יציאה מהבית, פורץ וחזרה הביתה. נוסיף מסך מצב, שליטה מהטלפון – וכלל ברור שקובע מי מחליט כשיש התנגשות.",
+   "img": "matzeget/14-11/pt-leave-test.jpg"
+  },
+  {
+   "type": "cards",
+   "kick": "חלק א",
+   "title": "ארבעה תרחישים",
+   "cols": 2,
+   "cards": [
+    {
+     "ic": "🔥",
+     "h": "אש",
+     "t": "בטיחות לפני הכול.",
+     "more": "סירנה, כל האורות דולקים, המאוורר כבה, הדלת נפתחת והמוסך נפתח – דרכי יציאה."
+    },
+    {
+     "ic": "🚪",
+     "h": "יציאה מהבית",
+     "t": "Away Mode.",
+     "more": "אורות ומאוורר כבים, הדלת ננעלת, המוסך נסגר, ואחרי 30 שניות האזעקה נדרכת."
+    },
+    {
+     "ic": "🚨",
+     "h": "פורץ",
+     "t": "שני תנאים יחד.",
+     "more": "Away Mode דולק וגם יש תנועה במסדרון – הסירנה פועלת."
+    },
+    {
+     "ic": "🔑",
+     "h": "חזרה הביתה",
+     "t": "כרטיס המשפחה.",
+     "more": "Card ID = 1001 מבטל את Away Mode, מדליק את מנורת הסלון ומכבה את הסירנה."
+    }
+   ]
+  },
+  {
+   "type": "points",
+   "kick": "Packet Tracer",
+   "title": "Leave Home – חוק אחד, חמש פעולות",
+   "img": "matzeget/14-11/pt-leave.jpg",
+   "items": [
+    "תנאי: <b>Away Mode</b> עבר ל-On.",
+    "פעולות: מנורה, מאוורר ואור מסדרון כבים; הדלת ננעלת; המוסך נסגר.",
+    "ב-Add Rule מוסיפים פעולות בכפתור <b>+ Action</b>."
+   ]
+  },
+  {
+   "type": "points",
+   "kick": "Packet Tracer",
+   "title": "Intruder – שני תנאים",
+   "img": "matzeget/14-11/pt-intruder.jpg",
+   "items": [
+    "<b>Match All</b>: כל התנאים חייבים להתקיים.",
+    "Away Mode = On <b>וגם</b> Corridor Motion = true.",
+    "פעולה: Siren ← On.",
+    "בבית מלא אנשים תנועה במסדרון לא מפעילה אזעקה – רק כשכולם יצאו."
+   ]
+  },
+  {
+   "type": "quiz",
+   "q": "בחוק Intruder בחרתם Match Any במקום Match All. מה יקרה?",
+   "options": [
+    {
+     "t": "כל תנועה במסדרון תפעיל סירנה – גם כשכולם בבית",
+     "fb": "נכון! Match Any מספיק בתנאי אחד. בפורץ צריך את שניהם.",
+     "ok": true
+    },
+    {
+     "t": "שום דבר לא ישתנה",
+     "fb": "Any ו-All מתנהגים אחרת לגמרי."
+    },
+    {
+     "t": "הסירנה לא תפעל אף פעם",
+     "fb": "להפך – היא תפעל יותר מדי."
+    },
+    {
+     "t": "הדלת תינעל",
+     "fb": "החוק הזה לא נוגע בדלת."
+    }
+   ],
+   "title": "Match All מול Match Any",
+   "kick": "בדיקת הבנה"
+  },
+  {
+   "type": "cards",
+   "kick": "מסלול ESP32",
+   "title": "התהליכים של שיעור 11",
+   "cols": 3,
+   "cards": [
+    {
+     "ic": "6️⃣",
+     "h": "A6 – קשר ללוח B",
+     "t": "פעם בשנייה.",
+     "more": "לוח A שואל את הכתובת /status של לוח B ושומר את מצב הדלת, הכרטיס והמוסך."
+    },
+    {
+     "ic": "7️⃣",
+     "h": "A7 – תרחישים",
+     "t": "מצב הבית.",
+     "more": "משתני מצב: אש, יצאנו, פורץ. כל תרחיש משנה אותם, ולפיהם פועלים הבקרים."
+    },
+    {
+     "ic": "8️⃣",
+     "h": "A8 – מסך מצב",
+     "t": "OLED.",
+     "more": "כל הבית במבט אחד: מצב, טמפרטורה, אורות, דלת ומוסך. לוח B כבוי? המסך מראה את זה."
+    },
+    {
+     "ic": "9️⃣",
+     "h": "A9 – טלפון",
+     "t": "אתר קטן.",
+     "more": "דף שמתרענן כל 3 שניות, עם כפתורים לכל בקר ולמצבי הבית."
+    },
+    {
+     "ic": "🔟",
+     "h": "A10 – עדיפות",
+     "t": "מי מחליט.",
+     "more": "כל מפעיל נקבע בפונקציה אחת, לפי סדר: בטיחות, ידני, אוטומטי."
+    }
+   ]
+  },
+  {
+   "type": "points",
+   "kick": "חלק ד",
+   "title": "בטיחות > ידני > אוטומטי",
+   "img": "matzeget/14-11/priority.jpg",
+   "items": [
+    "<b>בטיחות</b>: באש – תמיד מנצחת. אי אפשר \"לכבות את הבעיה\" מהטלפון.",
+    "<b>ידני</b>: פקודה מהטלפון מנצחת את החוקים – ל-10 דקות.",
+    "<b>אוטומטי</b>: החוקים פועלים כשאין בטיחות ואין פקודה ידנית.",
+    "ב-Packet Tracer עושים את זה עם המתג Manual Mode, ובחוק Fan High מוסיפים תנאי שאין עשן במטבח."
+   ]
+  },
+  {
+   "type": "order",
+   "kick": "פעילות",
+   "title": "מי מחליט על המאוורר?",
+   "lead": "סדרו מהגבוה לנמוך.",
+   "steps": [
+    {
+     "h": "יש אש",
+     "s": "המאוורר כבוי – תמיד"
+    },
+    {
+     "h": "פקודה ידנית מהטלפון",
+     "s": "בתוקף 10 דקות"
+    },
+    {
+     "h": "התרמוסטט",
+     "s": "לפי הטמפרטורה"
+    }
+   ],
+   "done": "בדיוק – זה סדר העדיפות בכל הבית."
+  },
+  {
+   "type": "points",
+   "kick": "Packet Tracer",
+   "title": "Fan High עם תנאי עדיפות",
+   "img": "matzeget/14-11/pt-fan.jpg",
+   "items": [
+    "Living Temp מעל 25.",
+    "<b>וגם</b> Manual Mode = Off.",
+    "<b>וגם</b> Kitchen Smoke = false.",
+    "כך החוק האוטומטי \"מפנה את הדרך\" לידני ולבטיחות."
+   ]
+  },
+  {
+   "type": "points",
+   "kick": "בדיקה",
+   "title": "בודקים מהטאבלט",
+   "img": "matzeget/14-11/pt-test.jpg",
+   "items": [
+    "Away Mode ← On: הדלת ננעלת, המוסך נסגר, הכול כבה.",
+    "Alt + תזוזת העכבר מעל Corridor Motion: הסירנה פועלת.",
+    "רושמים כל בדיקה ומצלמים – לספר הפרויקט."
+   ]
+  },
+  {
+   "type": "summary",
+   "kick": "סיכום",
+   "title": "בסוף שיעור 11",
+   "lead": "הבית כבר לא אוסף של בקרים – הוא מערכת אחת.",
+   "cols": 2,
+   "cards": [
+    {
+     "ic": "🎬",
+     "h": "תרחישים",
+     "t": "כלל אחד, כמה בקרים."
+    },
+    {
+     "ic": "🔗",
+     "h": "שני לוחות מדברים",
+     "t": "לוח A יודע מה קורה בלוח B."
+    },
+    {
+     "ic": "📱",
+     "h": "שליטה מרחוק",
+     "t": "מסך מצב ודף בטלפון."
+    },
+    {
+     "ic": "🥇",
+     "h": "עדיפות",
+     "t": "בטיחות > ידני > אוטומטי."
+    }
+   ],
+   "links": [
+    {
+     "t": "← לדף העבודה של שיעור 11",
+     "href": "14-11-shiur.html",
+     "gold": true
+    },
+    {
+     "t": "חזרה לפרויקט הסיכום",
+     "href": "14-bait-chacham-arduino.html"
+    }
+   ]
+  }
+ ]
+};
+</script>
+<script src="matzeget-engine.js"></script>
+</body>
+</html>

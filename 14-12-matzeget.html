@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>מצגת: בדיקות קבלה והכנה לבחינה — תקשוב יישומי כיתה י׳</title>
+<meta name="description" content="מצגת לשיעור 12 בפרויקט הסיכום: בדיקות קבלה, ספר הפרויקט, פרק החקר, הגנה ומחוון.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@400;700;900&family=Heebo:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="matzeget-engine.css">
+<style>
+  /* תרשימים ותצלומי מסך רחבים: מוצגים שלמים */
+  .mz-img{flex:0 0 52%;background:#fff;align-items:center;justify-content:center;border:1px solid var(--line,#e2d8c1)}
+  .mz-img img{object-fit:contain;height:auto;max-height:100%}
+  .cover .mz-img{flex:0 0 46%;border:0}
+</style>
+</head>
+<body>
+<header class="topbar">
+  <nav class="crumbs"><a href="https://moti-lerner-proyektim.github.io/">לומדים בעצמי</a><span>›</span><a href="./">תקשוב יישומי י׳</a><span>›</span><a href="14-bait-chacham-arduino.html">פרויקט סיכום — בית חכם משולב</a><span>›</span><a href="14-12-shiur.html">שיעור 12</a><span>›</span><span>מצגת</span></nav>
+  <div class="site-name">בדיקות קבלה והכנה לבחינה</div>
+</header>
+
+<main class="mz">
+  <div class="mz-stage" id="mzStage"></div>
+  <div class="mz-bar">
+    <div class="mz-nav"><button id="mzPrev" aria-label="השקף הקודם" title="הקודם (→)"></button><button id="mzNext" class="next" aria-label="הבא" title="הבא (←)"></button></div>
+    <div class="mz-dots" id="mzDots"></div>
+    <span class="mz-count" id="mzCount"></span>
+    <div class="mz-tools"><button id="mzTts" aria-label="הקראה" title="הקראת השקף"></button><button id="mzRestart" aria-label="מההתחלה" title="מההתחלה"></button><button id="mzFull" aria-label="מסך מלא" title="מסך מלא"></button></div>
+  </div>
+  <div class="mz-hint">חיצים במקלדת או רווח למעבר · כל לחיצה על "הבא" חושפת את הנקודה הבאה · המקום שלכם נשמר</div>
+</main>
+
+<script>
+window.MATZEGET = {
+ "id": "y10-14-12",
+ "title": "בדיקות קבלה והכנה לבחינה",
+ "slides": [
+  {
+   "type": "cover",
+   "kick": "פרויקט סיכום · שיעור 12",
+   "title": "בדיקות קבלה והכנה לבחינה",
+   "lead": "הבית בנוי. עכשיו מוכיחים שהוא עובד – לפי טבלה, בשני המסלולים – משלימים את ספר הפרויקט ומתכוננים להדגמה ולהגנה האישית.",
+   "img": "matzeget/14-12/pt-house.jpg"
+  },
+  {
+   "type": "points",
+   "kick": "חלק א",
+   "title": "בדיקת קבלה – מה זה?",
+   "items": [
+    "לכל תרחיש: <b>מה עושים</b>, <b>מה צריך לקרות</b>, ו<b>מה קרה בפועל</b>.",
+    "בודקים בדגם וב-Packet Tracer, ושני בני הזוג חותמים.",
+    "בודקים גם <b>כשל</b>: מה קורה כשלוח B כבוי (בדיקה N1)?",
+    "בדיקה שנכשלה היא לא בושה – רושמים, מתקנים ובודקים שוב."
+   ]
+  },
+  {
+   "type": "quiz",
+   "q": "למה חשוב לבדוק גם \"מה קורה כשמשהו לא עובד\", כמו לוח B כבוי?",
+   "options": [
+    {
+     "t": "כדי לוודא שהבית נשאר בטוח ומראה את התקלה, ולא ממשיך כאילו הכול בסדר",
+     "fb": "נכון! מערכת טובה מזהה תקלה ומודיעה עליה.",
+     "ok": true
+    },
+    {
+     "t": "כדי להוריד ציון",
+     "fb": "המטרה היא מערכת אמינה."
+    },
+    {
+     "t": "זה לא באמת חשוב",
+     "fb": "בבית אמיתי לוחות נכבים – וחשוב לדעת מה קורה אז."
+    },
+    {
+     "t": "כדי לחסוך בסוללות",
+     "fb": "לא זו המטרה."
+    }
+   ],
+   "title": "בדיקת כשל",
+   "kick": "בדיקת הבנה"
+  },
+  {
+   "type": "points",
+   "kick": "Packet Tracer · שלב 1",
+   "title": "מצב התחלה",
+   "img": "matzeget/14-12/pt-rules.jpg",
+   "items": [
+    "בטאבלט: 192.168.25.1 ← Home, וכל ההתקנים ירוקים.",
+    "Away Mode ו-Manual Mode ב-Off, הסירנה כבויה, אין כרטיס על הקורא.",
+    "ב-Conditions כל החוקים Enabled."
+   ]
+  },
+  {
+   "type": "cards",
+   "kick": "Packet Tracer · שלבים 2–4",
+   "title": "הבדיקות",
+   "cols": 2,
+   "cards": [
+    {
+     "ic": "🚪",
+     "h": "S4 – יציאה ופורץ",
+     "t": "Away Mode ← On.",
+     "more": "הדלת נעולה, המוסך סגור, המנורה כבויה. Alt + עכבר מעל Corridor Motion – הסירנה פועלת."
+    },
+    {
+     "ic": "🔑",
+     "h": "S6 – חזרה הביתה",
+     "t": "Family Card.",
+     "more": "גוררים את הכרטיס לקורא: Away Mode כבה, המנורה נדלקת, הסירנה כבה והדלת נפתחת."
+    },
+    {
+     "ic": "🔥",
+     "h": "S2 – אש",
+     "t": "עשן במטבח.",
+     "more": "סירנה, מאוורר כבוי, אורות דולקים, הדלת והמוסך נפתחים."
+    },
+    {
+     "ic": "🥇",
+     "h": "P2 – עדיפות",
+     "t": "Manual Mode ← On.",
+     "more": "המאוורר נשאר במהירות שבחרתם גם כשחם. מחזירים ל-Off – והחוקים חוזרים."
+    }
+   ],
+   "note": "הטמפרטורה ב-Packet Tracer תלויה בשעה בסימולציה. Fast Forward Time מאיץ את הזמן."
+  },
+  {
+   "type": "points",
+   "kick": "חלק ב–ג",
+   "title": "ספר הפרויקט ופרק החקר",
+   "img": "matzeget/14-12/timeline.jpg",
+   "items": [
+    "ספר של 15–25 עמודים: מבוא, תכנון, בנייה בשני המסלולים, תרחישים, בדיקות קבלה, חקר, יומן תקלות ורפלקציה.",
+    "<b>פרק החקר</b>: שאלה מדידה, השערה, שיטה, טבלת מדידות (3+), ומסקנה על ההבדל בין הסימולציה למציאות.",
+    "נספחים: הקוד המלא, יומן הפרומפטים, רשימת רכיבים ומקורות."
+   ]
+  },
+  {
+   "type": "sort",
+   "kick": "פעילות",
+   "title": "שאלת חקר טובה?",
+   "lead": "מיינו: אפשר למדוד – או שאלה כללית.",
+   "bins": [
+    "✅ אפשר למדוד",
+    "❌ כללית מדי"
+   ],
+   "items": [
+    {
+     "t": "כמה שניות עוברות מתנועה עד שהאור נדלק – בדגם ובסימולטור?",
+     "b": 0
+    },
+    {
+     "t": "באיזה מרחק נפתחת דלת המוסך, ב-5 מדידות?",
+     "b": 0
+    },
+    {
+     "t": "כמה פעמים המאוורר מחליף מצב בדקה – עם ובלי היסטרזיס?",
+     "b": 0
+    },
+    {
+     "t": "האם בית חכם טוב יותר?",
+     "b": 1
+    },
+    {
+     "t": "מה מעניין ב-Packet Tracer?",
+     "b": 1
+    },
+    {
+     "t": "האם הערכה עובדת טוב?",
+     "b": 1
+    }
+   ],
+   "done": "שאלה מדידה = מספר שאפשר לרשום בטבלה."
+  },
+  {
+   "type": "cards",
+   "kick": "חלקים ד–ו",
+   "title": "מתכוננים לבחינה",
+   "cols": 3,
+   "cards": [
+    {
+     "ic": "🎤",
+     "h": "הגנה אישית",
+     "t": "כל אחד בנפרד.",
+     "more": "מסבירים בקר אחד (רכיבים, פינים, קוד וחוק) ותרחיש אחד (טריגר, בקרים ועדיפות)."
+    },
+    {
+     "ic": "🎬",
+     "h": "הדגמה",
+     "t": "שלושה תרחישים.",
+     "more": "בדגם וב-Packet Tracer. מתרגלים מראש את הסדר."
+    },
+    {
+     "ic": "📋",
+     "h": "מחוון",
+     "t": "הערכה עצמית.",
+     "more": "כל אחד ממלא הערכה עצמית, ובבחינה משווים לציון המורה."
+    }
+   ]
+  },
+  {
+   "type": "compare",
+   "kick": "המחוון",
+   "title": "איך מחושב הציון",
+   "lead": "לחצו \"הבא\" כדי לחשוף.",
+   "cols": [
+    "ניקוד"
+   ],
+   "rows": [
+    {
+     "h": "ספר הפרויקט",
+     "cells": [
+      "15"
+     ]
+    },
+    {
+     "h": "פרק החקר",
+     "cells": [
+      "10"
+     ]
+    },
+    {
+     "h": "דגם פיזי וחומרה",
+     "cells": [
+      "15"
+     ]
+    },
+    {
+     "h": "קוד ESP32",
+     "cells": [
+      "15"
+     ]
+    },
+    {
+     "h": "Packet Tracer",
+     "cells": [
+      "15"
+     ]
+    },
+    {
+     "h": "תרחישים ובדיקות קבלה",
+     "cells": [
+      "15"
+     ]
+    },
+    {
+     "h": "הגנה אישית",
+     "cells": [
+      "15"
+     ]
+    }
+   ],
+   "note": "חלקים א–ו (85) – ציון הזוג. ההגנה (15) – ציון אישי. הציון × 0.3 = הנקודות בבגרות."
+  },
+  {
+   "type": "summary",
+   "kick": "סיכום",
+   "title": "לקראת הבחינה",
+   "lead": "הדגמה והגנה אישית: 6.6–9.6.2027.",
+   "cols": 2,
+   "cards": [
+    {
+     "ic": "✅",
+     "h": "בדיקות קבלה",
+     "t": "טבלה חתומה, כולל בדיקת כשל."
+    },
+    {
+     "ic": "📒",
+     "h": "ספר הפרויקט",
+     "t": "מוגש כ-PDF עם הנספחים."
+    },
+    {
+     "ic": "🔬",
+     "h": "פרק החקר",
+     "t": "סימולציה מול מציאות, במספרים."
+    },
+    {
+     "ic": "🎤",
+     "h": "הגנה",
+     "t": "משפט פתיחה אחד שמסביר מה הבית עושה."
+    }
+   ],
+   "links": [
+    {
+     "t": "← לדף העבודה של שיעור 12",
+     "href": "14-12-shiur.html",
+     "gold": true
+    },
+    {
+     "t": "חזרה לפרויקט הסיכום",
+     "href": "14-bait-chacham-arduino.html"
+    }
+   ]
+  }
+ ]
+};
+</script>
+<script src="matzeget-engine.js"></script>
+</body>
+</html>

@@ -139,6 +139,17 @@
     padding:26px 40px;text-align:center;font-size:13px;color:var(--ink-soft);
   }
   footer a{color:var(--gold-dark);font-weight:600;}
+  .pdf-wrap{background:var(--card-bg);border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow);overflow:hidden;}
+  .mz-frame{position:relative;width:100%;padding-top:calc(56.25% + 64px);background:var(--cream);}
+  .mz-frame iframe{position:absolute;inset:0;width:100%;height:100%;border:0;}
+  .mz-links{display:flex;gap:8px;flex-wrap:wrap;}
+  @media (max-width:700px){.mz-frame{padding-top:0;height:78vh;}}
+  .pdf-footer{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;padding:16px 22px;border-top:1px solid var(--line);}
+  .pdf-footer .name{font-size:14px;color:var(--ink-soft);}
+  .dl-btn{display:inline-flex;align-items:center;gap:8px;background:var(--gold);color:#241d0d;font-weight:700;font-size:13.5px;padding:9px 16px;border-radius:8px;transition:background .15s ease;}
+  .dl-btn:hover{background:var(--gold-dark);color:#fff;}
+  .dl-btn svg{width:15px;height:15px;}
+  .page-wrap.wide{max-width:1100px;}
 </style>
 </head>
 <body>
@@ -153,13 +164,31 @@
     <div class="site-name">תקשוב יישומי · כיתה י׳</div>
   </div>
 
-  <div class="page-wrap">
+  <div class="page-wrap wide">
 
     <div class="tag"><span class="dot"></span> פרויקט סיכום · שיעור 11</div>
 
     <h1>שיעור 11 — תרחישים משולבים ושליטה מרחוק</h1>
     <p class="page-desc">תרחישי אש, יציאה מהבית ופורץ, וחזרה הביתה בכרטיס; מתגי Away Mode ו-Manual Mode; סדר עדיפות בטיחות > ידני > אוטומטי – בקוד ובחוקים, עם צילומי מסך.</p>
 
+
+    <div class="section-group">
+      <div class="section-label">מצגת ההסבר</div>
+      <div class="pdf-wrap">
+        <div class="mz-frame">
+          <iframe src="14-11-matzeget.html?embed=1" title="מצגת אינטראקטיבית: תרחישים משולבים ושליטה מרחוק" loading="lazy" allow="fullscreen" allowfullscreen></iframe>
+        </div>
+        <div class="pdf-footer">
+          <div class="name">מצגת אינטראקטיבית – לחצו "הבא" לחשיפת כל נקודה, ונסו את הפעילויות בתוך השקפים</div>
+          <div class="mz-links">
+            <a class="dl-btn" href="14-11-matzeget.html">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg>
+              פתיחה במסך מלא
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
     <div class="section-group">
       <div class="section-label">דפי עבודה</div>
       <div class="worksheet-wrap">

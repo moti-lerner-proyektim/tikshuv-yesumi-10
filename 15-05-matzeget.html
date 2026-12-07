@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>מצגת: תרמוסטט ומאוורר — תקשוב יישומי כיתה י׳</title>
+<meta name="description" content="מצגת ליחידה 5 של הבית החכם: מדידת טמפרטורה, מאוורר בשלוש מהירויות, ענן והיסטרזיס.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@400;700;900&family=Heebo:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="matzeget-engine.css">
+<style>
+  /* תרשימים ותצלומי מסך רחבים: מוצגים שלמים */
+  .mz-img{flex:0 0 52%;background:#fff;align-items:center;justify-content:center;border:1px solid var(--line,#e2d8c1)}
+  .mz-img img{object-fit:contain;height:auto;max-height:100%}
+  .cover .mz-img{flex:0 0 46%;border:0}
+</style>
+</head>
+<body>
+<header class="topbar">
+  <nav class="crumbs"><a href="https://moti-lerner-proyektim.github.io/">לומדים בעצמי</a><span>›</span><a href="./">תקשוב יישומי י׳</a><span>›</span><a href="15-bait-chacham-yechidot-limud.html">הבית החכם: יחידות לימוד</a><span>›</span><a href="15-05-yechida.html">יחידה 5</a><span>›</span><span>מצגת</span></nav>
+  <div class="site-name">תרמוסטט ומאוורר</div>
+</header>
+
+<main class="mz">
+  <div class="mz-stage" id="mzStage"></div>
+  <div class="mz-bar">
+    <div class="mz-nav"><button id="mzPrev" aria-label="השקף הקודם" title="הקודם (→)"></button><button id="mzNext" class="next" aria-label="הבא" title="הבא (←)"></button></div>
+    <div class="mz-dots" id="mzDots"></div>
+    <span class="mz-count" id="mzCount"></span>
+    <div class="mz-tools"><button id="mzTts" aria-label="הקראה" title="הקראת השקף"></button><button id="mzRestart" aria-label="מההתחלה" title="מההתחלה"></button><button id="mzFull" aria-label="מסך מלא" title="מסך מלא"></button></div>
+  </div>
+  <div class="mz-hint">חיצים במקלדת או רווח למעבר · כל לחיצה על "הבא" חושפת את הנקודה הבאה · המקום שלכם נשמר</div>
+</main>
+
+<script>
+window.MATZEGET = {
+ "id": "y10-15-05",
+ "title": "תרמוסטט ומאוורר",
+ "slides": [
+  {
+   "type": "cover",
+   "kick": "הבית החכם · יחידה 5",
+   "title": "תרמוסטט ומאוורר",
+   "lead": "הסלון מודד את הטמפרטורה ומפעיל מאוורר בשלוש מהירויות. נצא מהבית אל הענן ב-Packet Tracer, נציג נתונים על מסך OLED, ונבין למה מזגן לא נדלק ונכבה כל שנייה.",
+   "img": "matzeget/15-05/pt-house.jpg"
+  },
+  {
+   "type": "points",
+   "kick": "הכלל",
+   "title": "מהירות המאוורר לפי הטמפרטורה",
+   "img": "matzeget/15-05/bands.jpg",
+   "items": [
+    "שלושה תחומים שלא חופפים: <b>כבוי</b>, <b>נמוך</b>, <b>גבוה</b>.",
+    "ב-Packet Tracer: מתחת ל-20 כבוי, 20–25 נמוך, מעל 25 גבוה.",
+    "בערכה: מתחת ל-25 כבוי, 25–28 נמוך, מעל 28 גבוה.",
+    "אם התחומים חופפים – שני חוקים \"רבים\" על אותו מאוורר."
+   ]
+  },
+  {
+   "type": "points",
+   "kick": "Packet Tracer",
+   "title": "מהבית אל הענן",
+   "items": [
+    "ל-Home Gateway שתי כתובות: <b>192.168.25.1</b> בתוך הבית, וכתובת חיצונית מהספק.",
+    "בודקים את היציאה לאינטרנט עם <b>ping</b> ו-<b>tracert</b>.",
+    "קפיצה שלא עונה (*) – ועדיין מגיעים: נתב שלא מחזיר תשובות, אבל מעביר הלאה.",
+    "התרמוסטט בכבל; המאוורר, מד הטמפרטורה והטאבלט באלחוט."
+   ],
+   "img": "matzeget/15-05/cloud.jpg"
+  },
+  {
+   "type": "points",
+   "kick": "חוקי המאוורר",
+   "title": "שלושה חוקים ב-Home Gateway",
+   "img": "matzeget/15-05/pt-rules.jpg",
+   "items": [
+    "<b>Fan High</b>: טמפרטורה מעל 25 – מהירות גבוהה.",
+    "<b>Fan Low</b>: בין 20 ל-25 – מהירות נמוכה.",
+    "<b>Fan Off</b>: מתחת ל-20 – כבוי."
+   ]
+  },
+  {
+   "type": "cards",
+   "kick": "הכירו את הרכיבים",
+   "title": "מה בונים בערכה",
+   "cols": 2,
+   "cards": [
+    {
+     "ic": "🌡️",
+     "h": "DHT11",
+     "t": "טמפרטורה ולחות, IO27.",
+     "more": "קוראים לכל היותר פעם בשתי שניות. מודד מעלות שלמות."
+    },
+    {
+     "ic": "🌀",
+     "h": "מאוורר – מנוע DC",
+     "t": "דרך טרנזיסטור, IO25.",
+     "more": "המהירות ב-PWM (256 ערכים, לעומת 3 מצבים בסימולטור). מקבל 5V ממארז הסוללות – לא מהלוח."
+    },
+    {
+     "ic": "🖥️",
+     "h": "מסך OLED",
+     "t": "I2C: SDA 21, SCL 22.",
+     "more": "מציג טמפרטורה, לחות ומצב המאוורר."
+    },
+    {
+     "ic": "💛",
+     "h": "נורית צהובה",
+     "t": "IO12.",
+     "more": "התראת לחות – באתגר."
+    }
+   ]
+  },
+  {
+   "type": "quiz",
+   "q": "למה מחברים את המנוע ל-5V של מארז הסוללות ולא ל-3V3 של הלוח?",
+   "options": [
+    {
+     "t": "המנוע צורך זרם גדול – הלוח עלול להתאתחל או להינזק",
+     "fb": "נכון! ולכן גם מוסיפים דיודה במקביל למנוע.",
+     "ok": true
+    },
+    {
+     "t": "כי 5V זה צבע אחר של חוט",
+     "fb": "זה לא עניין של צבע – אלא של זרם."
+    },
+    {
+     "t": "כי ל-3V3 אין אדמה",
+     "fb": "יש – האדמה משותפת לכל המעגל."
+    },
+    {
+     "t": "אין סיבה, אפשר גם ל-3V3",
+     "fb": "אפשר לנסות – אבל הלוח יתאתחל כשהמנוע יתחיל."
+    }
+   ],
+   "title": "חשמל למנוע",
+   "kick": "בדיקת הבנה"
+  },
+  {
+   "type": "points",
+   "kick": "חלק ב",
+   "title": "ההרכבה",
+   "img": "matzeget/15-05/breadboard.jpg",
+   "items": [
+    "DHT11 ל-<b>IO27</b>.",
+    "המאוורר דרך טרנזיסטור S8050 ל-<b>IO25</b>, ודיודה במקביל למנוע.",
+    "OLED: SDA ל-<b>21</b>, SCL ל-<b>22</b>.",
+    "נורית צהובה ל-<b>IO12</b>.",
+    "מתקינים ספריות: DHT של Adafruit, Adafruit_SSD1306 ו-Adafruit_GFX."
+   ]
+  },
+  {
+   "type": "cards",
+   "kick": "הקוד בעזרת מחולל AI",
+   "title": "בונים את הקוד בחלקים",
+   "cols": 2,
+   "cards": [
+    {
+     "ic": "0️⃣",
+     "h": "תהליך 5.0 – פתיחה",
+     "t": "פרומפט הפתיחה.",
+     "more": "מכינים את המחולל: הערכה, מה בונים ואילו רכיבים בכל פין. המחולל עונה רק \"מוכן\"."
+    },
+    {
+     "ic": "1️⃣",
+     "h": "תהליך 5.1 – בדיקה",
+     "t": "כל רכיב לבד.",
+     "more": "המסך כותב Hello, הנורית מהבהבת, המאוורר מסתובב והחיישן מודד."
+    },
+    {
+     "ic": "2️⃣",
+     "h": "תהליך 5.2 – חוקי המאוורר",
+     "t": "שלושה תחומים.",
+     "more": "קריאה כל 2 שניות עם millis, ופונקציה setFan שקובעת את המהירות. קודם בודקים את החוק של מעל 28."
+    },
+    {
+     "ic": "3️⃣",
+     "h": "תהליך 5.3 – טלפון",
+     "t": "מצב ידני.",
+     "more": "בדף בוחרים Auto, Off, Low או High. במצב ידני החוקים לא פועלים."
+    }
+   ]
+  },
+  {
+   "type": "points",
+   "kick": "היסטרזיס",
+   "title": "למה המזגן לא נדלק ונכבה כל שנייה?",
+   "img": "matzeget/15-05/hysteresis.jpg",
+   "items": [
+    "כשהטמפרטורה \"רוקדת\" סביב הסף, המאוורר קופץ בין Off ל-Low שוב ושוב.",
+    "פתרון: <b>שני ספים</b> – נדלק מעל 25, נכבה רק מתחת ל-24.",
+    "ההפרש בין הספים נקרא <b>היסטרזיס</b>.",
+    "כך עובדים מזגנים, מקררים ודודי שמש."
+   ]
+  },
+  {
+   "type": "quiz",
+   "q": "הוספתם היסטרזיס של מעלה אחת: המאוורר נדלק ב-25 ונכבה ב-24. הטמפרטורה עכשיו 24.5 והמאוורר דולק. מה יקרה?",
+   "options": [
+    {
+     "t": "הוא יישאר דולק עד שהטמפרטורה תרד מתחת ל-24",
+     "fb": "נכון! בין 24 ל-25 המאוורר נשאר במצב שבו הוא כבר נמצא.",
+     "ok": true
+    },
+    {
+     "t": "הוא ייכבה מיד",
+     "fb": "הוא נכבה רק מתחת ל-24."
+    },
+    {
+     "t": "הוא יעבור ל-High",
+     "fb": "High רק מעל 28."
+    },
+    {
+     "t": "הוא יתחיל להבהב",
+     "fb": "היסטרזיס בדיוק מונע הבהוב כזה."
+    }
+   ],
+   "title": "בדיקת הבנה",
+   "kick": "בדיקת הבנה"
+  },
+  {
+   "type": "points",
+   "kick": "חלק ח",
+   "title": "התקנה בסלון",
+   "img": "matzeget/15-05/livingroom.jpg",
+   "items": [
+    "המאוורר במרכז התקרה, והמסך ליד הדלת.",
+    "החיישן <b>לא</b> במקום שהמאוורר נושב עליו – אחרת הוא ימדוד את הרוח ולא את החדר.",
+    "לא ליד חלון או תנור – הקריאה תהיה מטעה."
+   ]
+  },
+  {
+   "type": "summary",
+   "kick": "סיכום",
+   "title": "מה למדנו ביחידה 5",
+   "lead": "הבית מתחיל להגיב לערך מספרי – ולא רק ל\"יש\" או \"אין\".",
+   "cols": 2,
+   "cards": [
+    {
+     "ic": "🌡️",
+     "h": "חיישן אנלוגי לעולם",
+     "t": "טמפרטורה ולחות כמספרים."
+    },
+    {
+     "ic": "📊",
+     "h": "תחומים",
+     "t": "שלושה חוקים שלא חופפים."
+    },
+    {
+     "ic": "🔁",
+     "h": "היסטרזיס",
+     "t": "שני ספים במקום אחד."
+    },
+    {
+     "ic": "☁️",
+     "h": "ענן",
+     "t": "Home Gateway מחבר את הבית לאינטרנט."
+    }
+   ],
+   "links": [
+    {
+     "t": "← לדפי העבודה של יחידה 5",
+     "href": "15-05-yechida.html",
+     "gold": true
+    },
+    {
+     "t": "חזרה ליחידות הלימוד",
+     "href": "15-bait-chacham-yechidot-limud.html"
+    }
+   ]
+  }
+ ]
+};
+</script>
+<script src="matzeget-engine.js"></script>
+</body>
+</html>

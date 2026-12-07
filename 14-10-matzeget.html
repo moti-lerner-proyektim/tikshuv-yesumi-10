@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>מצגת: בניית החדרים ושילוב הרכיבים — תקשוב יישומי כיתה י׳</title>
+<meta name="description" content="מצגת לשיעור 10 בפרויקט הסיכום: התקנה בדגם, חיווט משותף, קוד לשני הלוחות והבית ב-Packet Tracer.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@400;700;900&family=Heebo:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="matzeget-engine.css">
+<style>
+  /* תרשימים ותצלומי מסך רחבים: מוצגים שלמים */
+  .mz-img{flex:0 0 52%;background:#fff;align-items:center;justify-content:center;border:1px solid var(--line,#e2d8c1)}
+  .mz-img img{object-fit:contain;height:auto;max-height:100%}
+  .cover .mz-img{flex:0 0 46%;border:0}
+</style>
+</head>
+<body>
+<header class="topbar">
+  <nav class="crumbs"><a href="https://moti-lerner-proyektim.github.io/">לומדים בעצמי</a><span>›</span><a href="./">תקשוב יישומי י׳</a><span>›</span><a href="14-bait-chacham-arduino.html">פרויקט סיכום — בית חכם משולב</a><span>›</span><a href="14-10-shiur.html">שיעור 10</a><span>›</span><span>מצגת</span></nav>
+  <div class="site-name">בניית החדרים ושילוב הרכיבים</div>
+</header>
+
+<main class="mz">
+  <div class="mz-stage" id="mzStage"></div>
+  <div class="mz-bar">
+    <div class="mz-nav"><button id="mzPrev" aria-label="השקף הקודם" title="הקודם (→)"></button><button id="mzNext" class="next" aria-label="הבא" title="הבא (←)"></button></div>
+    <div class="mz-dots" id="mzDots"></div>
+    <span class="mz-count" id="mzCount"></span>
+    <div class="mz-tools"><button id="mzTts" aria-label="הקראה" title="הקראת השקף"></button><button id="mzRestart" aria-label="מההתחלה" title="מההתחלה"></button><button id="mzFull" aria-label="מסך מלא" title="מסך מלא"></button></div>
+  </div>
+  <div class="mz-hint">חיצים במקלדת או רווח למעבר · כל לחיצה על "הבא" חושפת את הנקודה הבאה · המקום שלכם נשמר</div>
+</main>
+
+<script>
+window.MATZEGET = {
+ "id": "y10-14-10",
+ "title": "בניית החדרים ושילוב הרכיבים",
+ "slides": [
+  {
+   "type": "cover",
+   "kick": "פרויקט סיכום · שיעור 10",
+   "title": "בניית החדרים ושילוב הרכיבים",
+   "lead": "הבקרים עוברים מהשולחן לחדרי הדגם, מתחברים לחשמל משותף ונכנסים לקוד אחד לכל לוח. במקביל בונים את הבית המלא ב-Packet Tracer, שלב אחרי שלב.",
+   "img": "matzeget/14-10/full.jpg"
+  },
+  {
+   "type": "points",
+   "kick": "חלק ב",
+   "title": "חיווט משותף ומקור מתח חיצוני",
+   "img": "matzeget/14-10/board-a.jpg",
+   "items": [
+    "פסים נפרדים ל-<b>3V3</b> ול-<b>5V</b>, ו-<b>GND משותף</b> לכולם.",
+    "מנועים וסרוו מקבלים 5V ממארז הסוללות.",
+    "דיודה במקביל למנוע, ומחלק מתח איפה שצריך.",
+    "חוטים מסומנים – כך מוצאים תקלה מהר."
+   ]
+  },
+  {
+   "type": "quiz",
+   "q": "הלוח עובד כשה-USB מחובר, אבל מתאתחל ברגע שהסרוו זז כשרק הסוללות מחוברות. מה הסיבה הסבירה?",
+   "options": [
+    {
+     "t": "הסוללות לא מספיקות או שאין אדמה משותפת",
+     "fb": "נכון! הסרוו \"חוטף\" זרם, המתח צונח והלוח מתאתחל. בודקים סוללות ואדמה משותפת.",
+     "ok": true
+    },
+    {
+     "t": "הקוד שגוי",
+     "fb": "אם היה שגוי, הוא לא היה עובד גם עם USB."
+    },
+    {
+     "t": "ה-Wi-Fi חלש",
+     "fb": "הרשת לא גורמת להתאתחלות כשמנוע זז."
+    },
+    {
+     "t": "צריך לחבר את הסרוו ל-3V3",
+     "fb": "דווקא לא – זה רק יחמיר."
+    }
+   ],
+   "title": "תקלה נפוצה",
+   "kick": "בדיקת הבנה"
+  },
+  {
+   "type": "cards",
+   "kick": "חלק ג – קוד לשני הלוחות",
+   "title": "התהליכים של לוח A",
+   "cols": 3,
+   "cards": [
+    {
+     "ic": "0️⃣",
+     "h": "A0 – פתיחה",
+     "t": "הלוח ותפקידו.",
+     "more": "הערכה, תפקיד הלוח וטבלת הפינים המלאה. המחולל עונה \"מוכן\"."
+    },
+    {
+     "ic": "1️⃣",
+     "h": "A1 – שלד",
+     "t": "רשת ושלוש משימות.",
+     "more": "התחברות לרשת, הדפסת ה-IP, ו-loop שמריץ משימות קצרות בלי delay."
+    },
+    {
+     "ic": "2️⃣",
+     "h": "A2 – תרמוסטט",
+     "t": "מיחידה 5.",
+     "more": "DHT11 ומאוורר בשלוש מהירויות."
+    },
+    {
+     "ic": "3️⃣",
+     "h": "A3 – מסדרון",
+     "t": "מיחידה 3.",
+     "more": "PIR וממסר עם טיימר."
+    },
+    {
+     "ic": "4️⃣",
+     "h": "A4 – גלאי אש",
+     "t": "מיחידה 4.",
+     "more": "אש מוכרזת רק אחרי 3 קריאות ברצף, כדי שניצוץ אחד לא יפעיל אזעקה."
+    },
+    {
+     "ic": "5️⃣",
+     "h": "A5 – מנורת הסלון",
+     "t": "מיחידה 2.",
+     "more": "בינתיים נדלקת רק באש – אור לבריחה."
+    }
+   ],
+   "note": "ללוח B יש תהליכים משלו (B0–B4) בשיחה נפרדת: כרטיסים, מנעול, מוסך ודף מצב."
+  },
+  {
+   "type": "points",
+   "kick": "Packet Tracer · שלבים 1–2",
+   "title": "פותחים את הבסיס ומציבים התקנים",
+   "img": "matzeget/14-10/pt-placed.jpg",
+   "items": [
+    "פותחים את קובץ יחידות 6–7 ושומרים בשם חדש.",
+    "מוסיפים: Kitchen Smoke, Siren, Living Fan, Living Temp, Living Lamp, Corridor Light, Corridor Motion.",
+    "ומחוץ לבית שני מתגים: <b>Away Mode</b> ו-<b>Manual Mode</b>.",
+    "כל התקן בחדר שלו, עם שם לפי החדר."
+   ]
+  },
+  {
+   "type": "points",
+   "kick": "Packet Tracer · שלבים 3–4",
+   "title": "שם, שרת ורשת",
+   "img": "matzeget/14-10/pt-wireless.jpg",
+   "items": [
+    "<b>Config ← Settings</b>: Display Name, ו-IoT Server = Home Gateway.",
+    "<b>Wireless0</b>: SSID בשם SmartHome, אבטחה WPA2-PSK, סיסמה home12345.",
+    "כך כל התקן נרשם ב-Home Gateway."
+   ]
+  },
+  {
+   "type": "points",
+   "kick": "Packet Tracer · שלב 5",
+   "title": "בדיקה בדף Home",
+   "img": "matzeget/14-10/pt-home.jpg",
+   "items": [
+    "בטאבלט: Desktop ← Web Browser ← 192.168.25.1 (admin / admin).",
+    "בדף Home כל ההתקנים מופיעים עם <b>נקודה ירוקה</b>.",
+    "התקן שחסר? בודקים שוב את Wireless0 ואת IoT Server."
+   ]
+  },
+  {
+   "type": "points",
+   "kick": "Packet Tracer · שלבים 6–7",
+   "title": "החוקים הראשונים",
+   "img": "matzeget/14-10/pt-rule-fan.jpg",
+   "items": [
+    "<b>Fire Alarm</b>: אם Kitchen Smoke מזהה עשן – הסירנה פועלת.",
+    "<b>Fan High</b>: חוק עם ערך מספרי – Living Temp מעל 25.",
+    "ממשיכים לשאר החוקים: Fire Clear, Corridor On/Off, Fan Off."
+   ]
+  },
+  {
+   "type": "points",
+   "kick": "Packet Tracer · שלבים 8–9",
+   "title": "רשימת החוקים ושמירה",
+   "img": "matzeget/14-10/pt-rules.jpg",
+   "items": [
+    "בדף Conditions – כל חוקי הבקרים, כולם Enabled.",
+    "בודקים כל חוק: משנים את הטריגר ורואים את התוצאה בדף Home.",
+    "שומרים: <b>File ← Save</b>."
+   ]
+  },
+  {
+   "type": "sort",
+   "kick": "פעילות",
+   "title": "לוח A או לוח B?",
+   "lead": "לחצו על רכיב, ואז על הלוח שאליו הוא מחובר.",
+   "bins": [
+    "לוח A – מרכזי",
+    "לוח B – כניסה ומוסך"
+   ],
+   "items": [
+    {
+     "t": "DHT11 ומאוורר",
+     "b": 0
+    },
+    {
+     "t": "חיישן להבה וסירנה",
+     "b": 0
+    },
+    {
+     "t": "PIR וממסר המסדרון",
+     "b": 0
+    },
+    {
+     "t": "מסך מצב הבית",
+     "b": 0
+    },
+    {
+     "t": "קורא RFID",
+     "b": 1
+    },
+    {
+     "t": "סרוו המנעול",
+     "b": 1
+    },
+    {
+     "t": "מנוע הצעד של המוסך",
+     "b": 1
+    },
+    {
+     "t": "חיישן המרחק",
+     "b": 1
+    }
+   ],
+   "done": "מצוין – זו החלוקה בין הלוחות."
+  },
+  {
+   "type": "summary",
+   "kick": "סיכום",
+   "title": "בסוף שיעור 10",
+   "lead": "כל בקר עובד בחדר שלו – בדגם ובסימולטור.",
+   "cols": 2,
+   "cards": [
+    {
+     "ic": "🏠",
+     "h": "בקרים מותקנים",
+     "t": "בחדרי הדגם, עם חיווט משותף."
+    },
+    {
+     "ic": "🧩",
+     "h": "קוד אחד לכל לוח",
+     "t": "תהליך אחרי תהליך."
+    },
+    {
+     "ic": "🌐",
+     "h": "הבית ב-Packet Tracer",
+     "t": "כל ההתקנים ירוקים, חוק לכל בקר."
+    },
+    {
+     "ic": "📒",
+     "h": "ספר הפרויקט",
+     "t": "פרק 3 (בנייה) ויומן תקלות."
+    }
+   ],
+   "links": [
+    {
+     "t": "← לדף העבודה של שיעור 10",
+     "href": "14-10-shiur.html",
+     "gold": true
+    },
+    {
+     "t": "חזרה לפרויקט הסיכום",
+     "href": "14-bait-chacham-arduino.html"
+    }
+   ]
+  }
+ ]
+};
+</script>
+<script src="matzeget-engine.js"></script>
+</body>
+</html>

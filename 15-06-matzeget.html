@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>מצגת: כניסה ומוסך חכמים — תקשוב יישומי כיתה י׳</title>
+<meta name="description" content="מצגת ליחידות 6–7 של הבית החכם: קורא כרטיסים, מנעול, דלת מוסך וחיישן חניה.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@400;700;900&family=Heebo:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="matzeget-engine.css">
+<style>
+  /* תרשימים ותצלומי מסך רחבים: מוצגים שלמים */
+  .mz-img{flex:0 0 52%;background:#fff;align-items:center;justify-content:center;border:1px solid var(--line,#e2d8c1)}
+  .mz-img img{object-fit:contain;height:auto;max-height:100%}
+  .cover .mz-img{flex:0 0 46%;border:0}
+</style>
+</head>
+<body>
+<header class="topbar">
+  <nav class="crumbs"><a href="https://moti-lerner-proyektim.github.io/">לומדים בעצמי</a><span>›</span><a href="./">תקשוב יישומי י׳</a><span>›</span><a href="15-bait-chacham-yechidot-limud.html">הבית החכם: יחידות לימוד</a><span>›</span><a href="15-06-yechida.html">יחידות 6–7</a><span>›</span><span>מצגת</span></nav>
+  <div class="site-name">כניסה ומוסך חכמים</div>
+</header>
+
+<main class="mz">
+  <div class="mz-stage" id="mzStage"></div>
+  <div class="mz-bar">
+    <div class="mz-nav"><button id="mzPrev" aria-label="השקף הקודם" title="הקודם (→)"></button><button id="mzNext" class="next" aria-label="הבא" title="הבא (←)"></button></div>
+    <div class="mz-dots" id="mzDots"></div>
+    <span class="mz-count" id="mzCount"></span>
+    <div class="mz-tools"><button id="mzTts" aria-label="הקראה" title="הקראת השקף"></button><button id="mzRestart" aria-label="מההתחלה" title="מההתחלה"></button><button id="mzFull" aria-label="מסך מלא" title="מסך מלא"></button></div>
+  </div>
+  <div class="mz-hint">חיצים במקלדת או רווח למעבר · כל לחיצה על "הבא" חושפת את הנקודה הבאה · המקום שלכם נשמר</div>
+</main>
+
+<script>
+window.MATZEGET = {
+ "id": "y10-15-06",
+ "title": "כניסה ומוסך חכמים",
+ "slides": [
+  {
+   "type": "cover",
+   "kick": "הבית החכם · יחידות 6–7",
+   "title": "כניסה ומוסך חכמים",
+   "lead": "הדלת נפתחת רק לכרטיס של בני המשפחה, ודלת המוסך נפתחת כשהמכונית מתקרבת. זה הבקר האחרון לפני פרויקט הסיכום – והוא מוסיף זיהוי, הרשאה ותנועה מכנית.",
+   "img": "matzeget/15-06/pt-house.jpg"
+  },
+  {
+   "type": "points",
+   "kick": "Packet Tracer",
+   "title": "ארבעה התקנים חדשים",
+   "img": "matzeget/15-06/pt-physical.jpg",
+   "items": [
+    "<b>RFID Reader</b> – מחובר בכבל (קשה יותר לשבש אותו).",
+    "<b>Door</b> – דלת הכניסה, נעולה או פתוחה.",
+    "<b>Garage Door</b> ו-<b>Parking Sensor</b> – דלת המוסך וחיישן החניה.",
+    "שני כרטיסים: Family Card (ID 1001) ו-Guest Card (ID 1002)."
+   ]
+  },
+  {
+   "type": "points",
+   "kick": "חמשת החוקים",
+   "title": "החוקים ב-Home Gateway",
+   "img": "matzeget/15-06/pt-rules.jpg",
+   "items": [
+    "<b>Card OK</b>: כרטיס 1001 – הדלת נפתחת.",
+    "<b>Card Denied</b>: כרטיס אחר – הדלת נשארת נעולה.",
+    "<b>No Card</b>: אין כרטיס – הדלת ננעלת.",
+    "<b>Car Arrived</b>: מכונית מתקרבת – דלת המוסך נפתחת.",
+    "<b>Car Gone</b>: המכונית התרחקה – הדלת נסגרת."
+   ]
+  },
+  {
+   "type": "cards",
+   "kick": "הכירו את הרכיבים",
+   "title": "מה בונים בערכה",
+   "cols": 3,
+   "cards": [
+    {
+     "ic": "💳",
+     "h": "קורא RFID",
+     "t": "I2C, כתובת 0x28.",
+     "more": "קורא את מספר הזיהוי (UID) של כל כרטיס. משתמשים בספרייה MFRC522_I2C של Keyestudio."
+    },
+    {
+     "ic": "🔒",
+     "h": "סרוו – מנעול",
+     "t": "IO4.",
+     "more": "מסתובב לזווית מדויקת: נעול או פתוח."
+    },
+    {
+     "ic": "⚙️",
+     "h": "מנוע צעד",
+     "t": "28BYJ-48 + ULN2003.",
+     "more": "מעלה ומוריד את דלת המוסך צעד אחרי צעד, בפינים 16–19."
+    },
+    {
+     "ic": "📏",
+     "h": "חיישן מרחק",
+     "t": "HC-SR04.",
+     "more": "מודד מרחק בס\"מ – יודע יותר מ\"יש / אין\" של חיישן התנועה בסימולטור."
+    },
+    {
+     "ic": "🖥️",
+     "h": "מסך OLED",
+     "t": "I2C, כתובת 0x3C.",
+     "more": "מציג את הכרטיס האחרון, מצב הדלת והמרחק."
+    },
+    {
+     "ic": "🔋",
+     "h": "מארז סוללות",
+     "t": "5V לסרוו ולמנוע.",
+     "more": "מנועים צורכים זרם גדול – לא מחברים אותם ל-3V3 של הלוח."
+    }
+   ]
+  },
+  {
+   "type": "points",
+   "kick": "חלק ב",
+   "title": "החיווט",
+   "img": "matzeget/15-06/wiring.jpg",
+   "items": [
+    "הקורא והמסך על אותו I2C: SDA ב-<b>21</b>, SCL ב-<b>22</b>.",
+    "הסרוו ב-<b>IO4</b>; מנוע הצעד דרך הדרייבר ב-<b>16–19</b>.",
+    "חיישן המרחק – לפי טבלת החיבורים בדף העבודה.",
+    "הסרוו והמנוע מקבלים 5V ממארז הסוללות, עם אדמה משותפת."
+   ]
+  },
+  {
+   "type": "order",
+   "kick": "פעילות",
+   "title": "מה קורה כשמצמידים כרטיס?",
+   "lead": "סדרו את השלבים לפי הסדר.",
+   "steps": [
+    {
+     "h": "מצמידים כרטיס לקורא",
+     "s": ""
+    },
+    {
+     "h": "הקורא קורא את ה-UID",
+     "s": "מספר קבוע לכל כרטיס"
+    },
+    {
+     "h": "הלוח משווה לכרטיס המשפחה",
+     "s": "Card OK או Card Denied"
+    },
+    {
+     "h": "הסרוו פותח את המנעול",
+     "s": "רק לכרטיס הנכון"
+    },
+    {
+     "h": "אחרי כמה שניות – נעילה",
+     "s": "כמו No Card"
+    }
+   ],
+   "done": "זה בדיוק תרשים הזרימה של הדלת."
+  },
+  {
+   "type": "points",
+   "kick": "תרשים הדלת",
+   "title": "הזרימה בקוד",
+   "img": "matzeget/15-06/doorflow.jpg",
+   "items": [
+    "בערכה מצמידים כרטיס <b>לרגע</b> – לכן הדלת נשארת פתוחה כמה שניות ואז ננעלת.",
+    "ב-Packet Tracer הכרטיס נשאר ליד הקורא, ו-No Card נועל כשמרחיקים אותו."
+   ]
+  },
+  {
+   "type": "cards",
+   "kick": "הקוד בעזרת מחולל AI",
+   "title": "בונים את הקוד בחלקים",
+   "cols": 3,
+   "cards": [
+    {
+     "ic": "0️⃣",
+     "h": "6.0 – פתיחה",
+     "t": "פרומפט הפתיחה.",
+     "more": "מכינים את המחולל: הערכה, מה בונים ואילו רכיבים בכל פין. המחולל עונה רק \"מוכן\"."
+    },
+    {
+     "ic": "1️⃣",
+     "h": "6.1 – כרטיסים",
+     "t": "קריאת UID.",
+     "more": "כל כרטיס מציג את המספר שלו במסך. רושמים את ה-UID של כרטיס המשפחה."
+    },
+    {
+     "ic": "2️⃣",
+     "h": "6.2 – תנועה",
+     "t": "מנעול, מוסך וחיישן.",
+     "more": "בודקים כל רכיב שזז או מודד, בפקודות מה-Serial Monitor."
+    },
+    {
+     "ic": "3️⃣",
+     "h": "6.3 – חוקי הדלת",
+     "t": "Card OK / Denied / No Card.",
+     "more": "הסרוו פותח רק לכרטיס המשפחה."
+    },
+    {
+     "ic": "4️⃣",
+     "h": "6.4 – חוקי המוסך",
+     "t": "Car Arrived / Gone.",
+     "more": "מנוע הצעד זז צעד אחד בכל פעם – כך הלוח ממשיך לקרוא כרטיסים בזמן שהדלת זזה."
+    },
+    {
+     "ic": "5️⃣",
+     "h": "6.5 – רשת ודף",
+     "t": "הכול בטלפון.",
+     "more": "הדלת, הכרטיס האחרון, המרחק והמוסך – עם כפתורי שליטה."
+    }
+   ]
+  },
+  {
+   "type": "points",
+   "kick": "חיישן החניה",
+   "title": "מרחק ודלת המוסך",
+   "img": "matzeget/15-06/zones.jpg",
+   "items": [
+    "מכונית קרובה – הדלת נפתחת.",
+    "המכונית התרחקה – מחכים <b>3 שניות</b> ורק אז סוגרים.",
+    "בלי ההמתנה, מכונית שנוסעת לאט הייתה גורמת לדלת להיפתח ולהיסגר שוב ושוב."
+   ]
+  },
+  {
+   "type": "quiz",
+   "q": "כל מי שמחובר לרשת SmartHome יכול ללחוץ Unlock door בדף. מה הבעיה?",
+   "options": [
+    {
+     "t": "אורח או מכשיר פרוץ ברשת יכול לפתוח את הדלת",
+     "fb": "נכון! לכן באתגר מוסיפים אימות דו-שלבי: משהו שיש לך (כרטיס) ומשהו שאתה יודע (קוד).",
+     "ok": true
+    },
+    {
+     "t": "אין בעיה, הרשת מוצפנת",
+     "fb": "ההצפנה מגינה מבחוץ – לא ממי שכבר ברשת."
+    },
+    {
+     "t": "הדף איטי מדי",
+     "fb": "המהירות לא הבעיה כאן."
+    },
+    {
+     "t": "הסרוו יישבר",
+     "fb": "הסרוו עובד אותו דבר – הבעיה היא מי מפעיל אותו."
+    }
+   ],
+   "title": "אבטחה",
+   "kick": "בדיקת הבנה"
+  },
+  {
+   "type": "summary",
+   "kick": "סיכום",
+   "title": "מה למדנו ביחידות 6–7",
+   "lead": "עם הכניסה והמוסך יש לנו את כל הבקרים של הבית – ומכאן ממשיכים לפרויקט הסיכום.",
+   "cols": 2,
+   "cards": [
+    {
+     "ic": "💳",
+     "h": "זיהוי והרשאה",
+     "t": "UID קבוע, ורק כרטיס מורשה פותח."
+    },
+    {
+     "ic": "⚙️",
+     "h": "תנועה מכנית",
+     "t": "סרוו לזווית, מנוע צעד לתנועה ארוכה."
+    },
+    {
+     "ic": "📏",
+     "h": "מדידת מרחק",
+     "t": "החלטה לפי ערך, עם השהיה."
+    },
+    {
+     "ic": "🔐",
+     "h": "אבטחה",
+     "t": "אימות דו-שלבי ורשת מוגנת."
+    }
+   ],
+   "links": [
+    {
+     "t": "← לדפי העבודה של יחידות 6–7",
+     "href": "15-06-yechida.html",
+     "gold": true
+    },
+    {
+     "t": "להמשך: פרויקט הסיכום",
+     "href": "14-bait-chacham-arduino.html"
+    }
+   ]
+  }
+ ]
+};
+</script>
+<script src="matzeget-engine.js"></script>
+</body>
+</html>

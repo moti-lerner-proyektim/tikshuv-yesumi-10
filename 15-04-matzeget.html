@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>מצגת: גלאי אש וסירנה — תקשוב יישומי כיתה י׳</title>
+<meta name="description" content="מצגת ליחידה 4 של הבית החכם: Home Gateway, גלאי עשן וחיישן להבה, סירנה וחוקי התראה.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@400;700;900&family=Heebo:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="matzeget-engine.css">
+<style>
+  /* תרשימים ותצלומי מסך רחבים: מוצגים שלמים */
+  .mz-img{flex:0 0 52%;background:#fff;align-items:center;justify-content:center;border:1px solid var(--line,#e2d8c1)}
+  .mz-img img{object-fit:contain;height:auto;max-height:100%}
+  .cover .mz-img{flex:0 0 46%;border:0}
+</style>
+</head>
+<body>
+<header class="topbar">
+  <nav class="crumbs"><a href="https://moti-lerner-proyektim.github.io/">לומדים בעצמי</a><span>›</span><a href="./">תקשוב יישומי י׳</a><span>›</span><a href="15-bait-chacham-yechidot-limud.html">הבית החכם: יחידות לימוד</a><span>›</span><a href="15-04-yechida.html">יחידה 4</a><span>›</span><span>מצגת</span></nav>
+  <div class="site-name">גלאי אש וסירנה</div>
+</header>
+
+<main class="mz">
+  <div class="mz-stage" id="mzStage"></div>
+  <div class="mz-bar">
+    <div class="mz-nav"><button id="mzPrev" aria-label="השקף הקודם" title="הקודם (→)"></button><button id="mzNext" class="next" aria-label="הבא" title="הבא (←)"></button></div>
+    <div class="mz-dots" id="mzDots"></div>
+    <span class="mz-count" id="mzCount"></span>
+    <div class="mz-tools"><button id="mzTts" aria-label="הקראה" title="הקראת השקף"></button><button id="mzRestart" aria-label="מההתחלה" title="מההתחלה"></button><button id="mzFull" aria-label="מסך מלא" title="מסך מלא"></button></div>
+  </div>
+  <div class="mz-hint">חיצים במקלדת או רווח למעבר · כל לחיצה על "הבא" חושפת את הנקודה הבאה · המקום שלכם נשמר</div>
+</main>
+
+<script>
+window.MATZEGET = {
+ "id": "y10-15-04",
+ "title": "גלאי אש וסירנה",
+ "slides": [
+  {
+   "type": "cover",
+   "kick": "הבית החכם · יחידה 4",
+   "title": "גלאי אש וסירנה",
+   "lead": "כשיש אש במטבח, הבית מפעיל סירנה ואור אדום. ב-Packet Tracer נכיר את ה-Home Gateway – מכשיר אחד שמחליף נתב, מתג ושרת. בערכה נשתמש בטרנזיסטור כדי להפעיל זמזם.",
+   "img": "matzeget/15-04/pt-fire.jpg"
+  },
+  {
+   "type": "points",
+   "kick": "Packet Tracer",
+   "title": "Home Gateway – מכשיר אחד במקום שלושה",
+   "items": [
+    "ביחידה 3 היו נתב, מתג ושרת. כאן יש <b>Home Gateway</b> אחד.",
+    "ברירת המחדל: רשת פתוחה בשם HomeGateway – <b>מסוכן!</b>",
+    "מגדירים רשת <b>SmartHome</b> עם <b>WPA2</b> וסיסמה.",
+    "כל התקן: Wireless0 עם שם הרשת והסיסמה, ו-IoT Server = Home Gateway."
+   ],
+   "img": "matzeget/15-04/pt-hg.jpg"
+  },
+  {
+   "type": "points",
+   "kick": "חוק Fire Alarm",
+   "title": "אש מפעילה סירנה ואור אדום",
+   "img": "matzeget/15-04/pt-rule.jpg",
+   "items": [
+    "<b>Fire Alarm</b>: אם הגלאי מזהה עשן – הסירנה פועלת והאור האדום נדלק.",
+    "<b>Smoke Clear</b>: כשהעשן מתפזר – האור האדום נכבה, אבל <b>הסירנה ממשיכה</b>.",
+    "מכבים את הסירנה רק ידנית – אחרי שמישהו בדק שהסכנה עברה."
+   ]
+  },
+  {
+   "type": "points",
+   "kick": "תרשים זמנים",
+   "title": "מה קורה לאורך הזמן",
+   "img": "matzeget/15-04/timing.jpg",
+   "items": [
+    "העשן עולה, עובר את סף ההתראה – והאור והסירנה נדלקים <b>יחד</b>.",
+    "העשן יורד – האור נכבה.",
+    "הסירנה נכבית רק כשמשתיקים אותה."
+   ]
+  },
+  {
+   "type": "cards",
+   "kick": "הכירו את הרכיבים",
+   "title": "חיישן להבה, זמזם וטרנזיסטור",
+   "cols": 2,
+   "cards": [
+    {
+     "ic": "🔥",
+     "h": "חיישן להבה",
+     "t": "פין S ב-IO27.",
+     "more": "רואה אור אינפרה-אדום של להבה. LOW = יש להבה. מגיב גם לשלט של טלוויזיה – לכן בודקים כמה קריאות ברצף."
+    },
+    {
+     "ic": "🔊",
+     "h": "זמזם פסיבי",
+     "t": "צליל בתדר שבוחרים.",
+     "more": "בניגוד לזמזם האקטיבי, כאן הקוד קובע את התדר – למשל 1000 הרץ – בעזרת ledcWriteTone."
+    },
+    {
+     "ic": "🔀",
+     "h": "טרנזיסטור S8050",
+     "t": "מתג אלקטרוני ב-IO13.",
+     "more": "זרם קטן מהפין פותח זרם גדול יותר לזמזם. ביחידה 3 עשה זאת הממסר – כאן זה מהיר ושקט."
+    },
+    {
+     "ic": "🔴",
+     "h": "נורית אדומה וכפתור",
+     "t": "IO12 ו-IO26.",
+     "more": "הנורית היא \"האור האדום\" של האזעקה; הכפתור ב-IO26 משתיק את הסירנה."
+    }
+   ]
+  },
+  {
+   "type": "points",
+   "kick": "חלק ב",
+   "title": "הרכבת הגלאי והסירנה",
+   "img": "matzeget/15-04/breadboard.jpg",
+   "items": [
+    "חיישן הלהבה ל-<b>IO27</b>.",
+    "נורית אדומה ל-<b>IO12</b> דרך נגד 220Ω.",
+    "הזמזם דרך הטרנזיסטור – הבסיס ל-<b>IO13</b>.",
+    "כפתור השתקה בין <b>IO26</b> לאדמה."
+   ],
+   "note": "שאלה לחשיבה: מה יקרה אם תחליפו בין רגלי C ו-E של הטרנזיסטור?"
+  },
+  {
+   "type": "cards",
+   "kick": "הקוד בעזרת מחולל AI",
+   "title": "בונים את הקוד בחלקים",
+   "cols": 2,
+   "cards": [
+    {
+     "ic": "0️⃣",
+     "h": "תהליך 4.0 – פתיחה",
+     "t": "פרומפט הפתיחה.",
+     "more": "מכינים את המחולל: הערכה, מה בונים ואילו רכיבים בכל פין. המחולל עונה רק \"מוכן\"."
+    },
+    {
+     "ic": "1️⃣",
+     "h": "תהליך 4.1 – בדיקה",
+     "t": "כל רכיב לבד.",
+     "more": "צפצוף בהדלקה מוכיח שהטרנזיסטור והזמזם מחוברים; החיישן מדווח, הכפתור מודפס."
+    },
+    {
+     "ic": "2️⃣",
+     "h": "תהליך 4.2 – חוקי האש",
+     "t": "סירנה, אור אדום והשתקה.",
+     "more": "אש מדליקה סירנה ואור; 3 שניות בלי להבה מכבות את האור – והסירנה ממשיכה עד השתקה."
+    },
+    {
+     "ic": "3️⃣",
+     "h": "תהליך 4.3 – רשת ודף",
+     "t": "אש בטלפון.",
+     "more": "דף שמראה אם יש אש ומאפשר להשתיק את הסירנה מהטלפון."
+    }
+   ]
+  },
+  {
+   "type": "quiz",
+   "q": "למה בחוק Smoke Clear הסירנה ממשיכה לפעול?",
+   "options": [
+    {
+     "t": "כדי שמישהו יבדוק שהסכנה באמת עברה לפני שמשתיקים",
+     "fb": "נכון! העשן יכול להתפזר גם כשהאש עדיין בוערת בחדר אחר.",
+     "ok": true
+    },
+    {
+     "t": "כי שכחו לכבות אותה",
+     "fb": "זו החלטה מכוונת."
+    },
+    {
+     "t": "כי לסירנה אין כפתור כיבוי",
+     "fb": "יש – כפתור ההשתקה."
+    },
+    {
+     "t": "כדי לחסוך חשמל",
+     "fb": "סירנה שפועלת דווקא צורכת חשמל."
+    }
+   ],
+   "title": "למה הסירנה לא נכבית לבד?",
+   "kick": "בדיקת הבנה"
+  },
+  {
+   "type": "points",
+   "kick": "חלק ח",
+   "title": "התקנה במטבח של הדגם",
+   "img": "matzeget/15-04/kitchen.jpg",
+   "items": [
+    "מכוונים את חיישן הלהבה <b>לכיריים מרחוק</b>, ולא מעליהן.",
+    "גלאי עשן אמיתי לא מתקינים ממש מעל הכיריים – אדי בישול יגרמו לאזעקות שווא.",
+    "הסירנה והאור האדום במקום שרואים ושומעים מכל הבית."
+   ]
+  },
+  {
+   "type": "cards",
+   "kick": "אתגרים",
+   "title": "כותבים פרומפט לבד",
+   "cols": 2,
+   "cards": [
+    {
+     "ic": "🎵",
+     "h": "צליל עולה ויורד",
+     "t": "600 עד 1500 הרץ.",
+     "more": "הסירנה עולה ויורדת כמו סירנה אמיתית."
+    },
+    {
+     "ic": "⏲️",
+     "h": "השתקה זמנית",
+     "t": "30 שניות.",
+     "more": "אם האש עדיין קיימת אחרי 30 שניות – הסירנה חוזרת. בטוח יותר מהשתקה רגילה."
+    },
+    {
+     "ic": "🧪",
+     "h": "מצב תרגול",
+     "t": "לחיצה ארוכה.",
+     "more": "3 שניות על הכפתור – אש מדליקה רק את הנורית, בלי רעש."
+    },
+    {
+     "ic": "💥",
+     "h": "הבהוב",
+     "t": "פעמיים בשנייה.",
+     "more": "בזמן אזעקה הנורית מהבהבת במקום לדלוק קבוע."
+    }
+   ]
+  },
+  {
+   "type": "summary",
+   "kick": "סיכום",
+   "title": "מה למדנו ביחידה 4",
+   "lead": "גלאי האש הוא בקר הבטיחות של הבית – ובטיחות תמיד קודמת לכל דבר אחר.",
+   "cols": 2,
+   "cards": [
+    {
+     "ic": "🏠",
+     "h": "Home Gateway",
+     "t": "נתב, נקודת גישה ושרת IoT במכשיר אחד, ברשת WPA2."
+    },
+    {
+     "ic": "🔀",
+     "h": "טרנזיסטור כמתג",
+     "t": "זרם קטן מפעיל זרם גדול."
+    },
+    {
+     "ic": "🚨",
+     "h": "חוקי בטיחות",
+     "t": "הסירנה לא נכבית לבד."
+    },
+    {
+     "ic": "📍",
+     "h": "מיקום",
+     "t": "גלאי במקום הנכון – פחות אזעקות שווא."
+    }
+   ],
+   "links": [
+    {
+     "t": "← לדפי העבודה של יחידה 4",
+     "href": "15-04-yechida.html",
+     "gold": true
+    },
+    {
+     "t": "חזרה ליחידות הלימוד",
+     "href": "15-bait-chacham-yechidot-limud.html"
+    }
+   ]
+  }
+ ]
+};
+</script>
+<script src="matzeget-engine.js"></script>
+</body>
+</html>

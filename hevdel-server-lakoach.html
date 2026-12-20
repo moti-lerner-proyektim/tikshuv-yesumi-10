@@ -170,6 +170,26 @@
   }
   footer a{color:var(--gold-dark);font-weight:600;}
 </style>
+<!-- yt-shorts-css:start -->
+<style>
+  .yt-shorts{margin-top:34px;}
+  .yt-shorts-head{font-family:'Frank Ruhl Libre',serif;font-weight:700;font-size:22px;color:#1e2a3d;margin-bottom:6px;}
+  .yt-shorts-sub{font-size:14px;color:#6b6457;margin-bottom:16px;}
+  .yt-shorts-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;}
+  @media (max-width:760px){ .yt-shorts-grid{grid-template-columns:1fr;} }
+  .yt-card{display:flex;align-items:center;gap:14px;text-decoration:none;
+    background:linear-gradient(135deg,#1e2a3d,#2c3d55);border:1px solid rgba(201,151,31,.25);
+    border-radius:14px;padding:16px 18px;box-shadow:0 8px 22px rgba(30,38,52,.12);
+    transition:transform .18s ease, box-shadow .18s ease;}
+  .yt-card:hover{transform:translateY(-3px);box-shadow:0 14px 30px rgba(30,38,52,.2);}
+  .yt-card-icon{flex-shrink:0;width:42px;height:42px;border-radius:10px;background:rgba(201,151,31,.18);
+    display:flex;align-items:center;justify-content:center;color:#c9971f;}
+  .yt-card-icon svg{width:22px;height:22px;}
+  .yt-card-body{flex:1;min-width:0;}
+  .yt-card-title{font-family:'Heebo',sans-serif;font-weight:600;font-size:15px;line-height:1.45;color:#f7f3e8;margin-bottom:3px;}
+  .yt-card-desc{font-size:12.5px;color:#c3cad6;}
+</style>
+<!-- yt-shorts-css:end -->
 </head>
 <body>
 
@@ -241,6 +261,22 @@
       </div>
       <div class="video-link-arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 6l6 6-6 6"/></svg></div>
     </a>
+
+    <!-- yt-shorts:start -->
+    <div class="yt-shorts">
+      <div class="yt-shorts-head">סרטונים קצרים ביוטיוב</div>
+      <div class="yt-shorts-sub">הסברים קצרים מערוץ tikshuv-CCNA על הנושאים של היחידה</div>
+      <div class="yt-shorts-grid">
+        <a class="yt-card" href="https://www.youtube.com/shorts/ToaXN0MWNDM" target="_blank" rel="noopener">
+          <div class="yt-card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M10 9l5 3-5 3V9z" fill="currentColor"/></svg></div>
+          <div class="yt-card-body">
+            <div class="yt-card-title">לקוח-שרת מול עמית לעמית (Client-Server vs P2P)</div>
+            <div class="yt-card-desc">סרטון קצר ביוטיוב — נפתח בטאב חדש</div>
+          </div>
+        </a>
+      </div>
+    </div>
+    <!-- yt-shorts:end -->
   </div>
 
   <footer>

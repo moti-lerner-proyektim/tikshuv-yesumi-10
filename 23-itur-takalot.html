@@ -148,7 +148,45 @@
 
   footer{border-top:1px solid var(--line);padding:26px 40px;text-align:center;font-size:13px;color:var(--ink-soft);}
   footer a{color:var(--gold-dark);font-weight:600;}
+  /* מדריך card - single, wide */
+  .gem-link-card-wide{
+    display:flex;align-items:center;gap:20px;
+    background:linear-gradient(135deg,#4a3418,#6b4a1f);
+    border:1px solid var(--line);border-radius:16px;
+    box-shadow:var(--shadow);padding:26px 28px;margin-bottom:8px;
+    transition:transform .18s ease, box-shadow .18s ease;
+  }
+  .gem-link-card-wide:hover{transform:translateY(-3px);box-shadow:0 16px 36px rgba(30,38,52,.2);}
+  .gem-link-icon-wide{
+    flex-shrink:0;width:56px;height:56px;border-radius:14px;
+    background:rgba(224,182,84,.22);display:flex;align-items:center;justify-content:center;color:#e0b654;
+  }
+  .gem-link-icon-wide svg{width:28px;height:28px;}
+  .gem-link-body-wide{flex:1;}
+  .gem-link-title-wide{font-family:'Frank Ruhl Libre',serif;font-weight:700;font-size:19px;color:#f7f3e8;margin-bottom:5px;}
+  .gem-link-desc-wide{font-size:13.5px;color:#e4d9c3;line-height:1.6;}
+  .gem-link-arrow-wide{flex-shrink:0;width:22px;height:22px;color:#e0b654;}
 </style>
+<!-- yt-shorts-css:start -->
+<style>
+  .yt-shorts{margin-top:34px;}
+  .yt-shorts-head{font-family:'Frank Ruhl Libre',serif;font-weight:700;font-size:22px;color:#1e2a3d;margin-bottom:6px;}
+  .yt-shorts-sub{font-size:14px;color:#6b6457;margin-bottom:16px;}
+  .yt-shorts-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;}
+  @media (max-width:760px){ .yt-shorts-grid{grid-template-columns:1fr;} }
+  .yt-card{display:flex;align-items:center;gap:14px;text-decoration:none;
+    background:linear-gradient(135deg,#1e2a3d,#2c3d55);border:1px solid rgba(201,151,31,.25);
+    border-radius:14px;padding:16px 18px;box-shadow:0 8px 22px rgba(30,38,52,.12);
+    transition:transform .18s ease, box-shadow .18s ease;}
+  .yt-card:hover{transform:translateY(-3px);box-shadow:0 14px 30px rgba(30,38,52,.2);}
+  .yt-card-icon{flex-shrink:0;width:42px;height:42px;border-radius:10px;background:rgba(201,151,31,.18);
+    display:flex;align-items:center;justify-content:center;color:#c9971f;}
+  .yt-card-icon svg{width:22px;height:22px;}
+  .yt-card-body{flex:1;min-width:0;}
+  .yt-card-title{font-family:'Heebo',sans-serif;font-weight:600;font-size:15px;line-height:1.45;color:#f7f3e8;margin-bottom:3px;}
+  .yt-card-desc{font-size:12.5px;color:#c3cad6;}
+</style>
+<!-- yt-shorts-css:end -->
 </head>
 <body>
 
@@ -163,7 +201,7 @@
   <div class="page-hero">
     <div class="tag"><span class="dot"></span> יחידה 14</div>
     <h1>אבחון ופתרון תקלות ברשת</h1>
-    <p>רשת שלא עובדת היא חידה שצריך לפתור בשיטה. ביחידה זו נלמד מתודולוגיה מסודרת לאיתור תקלות, נכיר את פקודות האבחון ואת פרוטוקול ICMP, ונתרגל איתור ותיקון של תקלות נפוצות במעבדות Troubleshooting ב-Packet Tracer. תוכן היחידה יעלה בקרוב.</p>
+    <p>רשת שלא עובדת היא חידה שצריך לפתור בשיטה. ביחידה זו נלמד מתודולוגיה מסודרת לאיתור תקלות, נכיר את פקודות האבחון ואת פרוטוקול ICMP, ונתרגל איתור ותיקון של תקלות נפוצות במעבדות Troubleshooting ב-Packet Tracer. מטה תמצאו מדריך לימוד אינטראקטיבי על ICMP, Ping ו-Traceroute ותרחישי אבחון מהשטח, לצד מצגת, סרטון הסבר ואוסף שאלות לחזרה. פקודות אבחון נוספות ומעבדות תקלות יעלו בקרוב.</p>
   </div>
 
   <div class="unit-wrap">
@@ -171,23 +209,72 @@
       מתודולוגיית פתרון תקלות (פיזית, כתובות, שער) · שימוש בפרוטוקול ICMP · פקודות אבחון: ping, ipconfig /all, nslookup, arp -a · תקלות נפוצות: כתובת IP שגויה, מסכה לא מתאימה, Default Gateway מוטעה, כבל שגוי, VLAN שגוי · מעבדות איתור ופתרון תקלות ב-Packet Tracer.
     </div>
 
-    <div class="block-label">מדריכי לימוד אינטראקטיביים</div>
-    <div class="soon-block">
-      <div class="soon-title">מדריכי הלימוד יעלו בקרוב</div>
-      <div class="soon-desc">שיחות מודרכות עם מאיה, עם הקראה, יתווספו כאן.</div>
-    </div>
+    <div class="block-label">מדריך לימוד — מנחה היחידה</div>
+    <a class="gem-link-card-wide" href="23-madrich-icmp.html">
+      <div class="gem-link-icon-wide"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 2l2.4 6.6L21 11l-6.6 2.4L12 20l-2.4-6.6L3 11l6.6-2.4L12 2z"/></svg></div>
+      <div class="gem-link-body-wide">
+        <div class="gem-link-title-wide">טל — צוות תמיכה טכנית (NOC)</div>
+        <div class="gem-link-desc-wide">מלווה אתכם באבחון תקלות רשת בזמן אמת: מהו ICMP ואיפה הוא פועל, פקודות Ping ו-Traceroute, מנגנון ה-TTL, וארבעה תרחישי אבחון נפוצים מהשטח. מדריך לימוד אינטראקטיבי, עם הקראה</div>
+      </div>
+      <div class="gem-link-arrow-wide"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 6l6 6-6 6"/></svg></div>
+    </a>
 
     <div class="block-label">מצגת וסרטון</div>
-    <div class="soon-block">
-      <div class="soon-title">המצגת וסרטון ההסבר יעלו בקרוב</div>
-      <div class="soon-desc">המצגת המלווה וסרטון ההסבר ליחידה יתווספו כאן.</div>
-    </div>
+    <a class="pres-link-card" href="https://notebook.google.com/notebook/f96fb20d-4407-466d-a162-92ddf5d4044c/artifact/cab94162-c1d1-45aa-acc8-c6e7bfbcbad3?utm_source=nlm_web_share&utm_medium=google_oo&utm_campaign=art_share_1&utm_content=&utm_smc=nlm_web_share_google_oo_art_share_1_" target="_blank" rel="noopener">
+      <div class="pres-link-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8M12 17v4"/></svg></div>
+      <div class="pres-link-body">
+        <div class="pres-link-title">מצגת — פרוטוקול ICMP: המדריך המלא לאבחון וניהול תקלות רשת</div>
+        <div class="pres-link-desc">כל כלי הבלש של רשתות תקשורת — Ping, Traceroute ותרחישי אבחון מהשטח — נפתחת בטאב חדש</div>
+      </div>
+      <div class="pres-link-arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 6l6 6-6 6"/></svg></div>
+    </a>
+    <a class="video-link-card" href="https://notebook.google.com/notebook/f96fb20d-4407-466d-a162-92ddf5d4044c/artifact/7cbb3a54-7346-4ed6-b3a9-9c7fcbcd30b1?utm_source=nlm_web_share&utm_medium=google_oo&utm_campaign=art_share_1&utm_content=&utm_smc=nlm_web_share_google_oo_art_share_1_" target="_blank" rel="noopener">
+      <div class="video-link-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M10 9l5 3-5 3V9z"/></svg></div>
+      <div class="video-link-body">
+        <div class="video-link-title">סרטון הסבר — פרוטוקול ICMP</div>
+        <div class="video-link-desc">סרטון ההסבר על כל שלבי היחידה — נפתח בטאב חדש</div>
+      </div>
+      <div class="video-link-arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 6l6 6-6 6"/></svg></div>
+    </a>
 
     <div class="block-label">אוסף שאלות לחזרה</div>
+    <a class="quiz-link-card" href="https://notebook.google.com/notebook/f96fb20d-4407-466d-a162-92ddf5d4044c/artifact/9b7f7729-0c3c-4b0e-a70f-cfa0a624b943?utm_source=nlm_web_share&utm_medium=google_oo&utm_campaign=art_share_1&utm_content=&utm_smc=nlm_web_share_google_oo_art_share_1_" target="_blank" rel="noopener">
+      <div class="quiz-link-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M9.5 9a2.5 2.5 0 115 0c0 1.5-2.5 1.8-2.5 3.5"/><circle cx="12" cy="16.5" r="0.6" fill="currentColor" stroke="none"/><circle cx="12" cy="12" r="9"/></svg></div>
+      <div class="quiz-link-body">
+        <div class="quiz-link-title">אוסף שאלות לחזרה — פרוטוקול ICMP</div>
+        <div class="quiz-link-desc">שאלות לבדיקה עצמית על כל נושאי היחידה — נפתח בטאב חדש</div>
+      </div>
+      <div class="quiz-link-arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 6l6 6-6 6"/></svg></div>
+    </a>
+
+    <div class="block-label">בהמשך</div>
     <div class="soon-block">
-      <div class="soon-title">אוסף השאלות לחזרה יעלה בקרוב</div>
-      <div class="soon-desc">שאלות לבדיקה עצמית וחזרה על היחידה יתווספו כאן.</div>
+      <div class="soon-title">פקודות אבחון נוספות ומעבדות תקלות יעלו בקרוב</div>
+      <div class="soon-desc">הפקודות ipconfig /all, nslookup ו-arp -a, תקלות הגדרה נפוצות (כתובת, מסכה, Default Gateway, כבל ו-VLAN), ומעבדות איתור תקלות ב-Packet Tracer יתווספו כאן.</div>
     </div>
+
+    <!-- yt-shorts:start -->
+    <div class="yt-shorts">
+      <div class="yt-shorts-head">סרטונים קצרים ביוטיוב</div>
+      <div class="yt-shorts-sub">הסברים קצרים מערוץ tikshuv-CCNA על הנושאים של היחידה</div>
+      <div class="yt-shorts-grid">
+        <a class="yt-card" href="https://www.youtube.com/shorts/gBvT9uR5nQw" target="_blank" rel="noopener">
+          <div class="yt-card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M10 9l5 3-5 3V9z" fill="currentColor"/></svg></div>
+          <div class="yt-card-body">
+            <div class="yt-card-title">Packet Tracer: בונים רשת קטנה ובודקים עם ping</div>
+            <div class="yt-card-desc">סרטון קצר ביוטיוב — נפתח בטאב חדש</div>
+          </div>
+        </a>
+        <a class="yt-card" href="https://www.youtube.com/shorts/5ZM0sd52stk" target="_blank" rel="noopener">
+          <div class="yt-card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M10 9l5 3-5 3V9z" fill="currentColor"/></svg></div>
+          <div class="yt-card-body">
+            <div class="yt-card-title">Wireshark: איך רואים הודעות שעוברות ברשת?</div>
+            <div class="yt-card-desc">סרטון קצר ביוטיוב — נפתח בטאב חדש</div>
+          </div>
+        </a>
+      </div>
+    </div>
+    <!-- yt-shorts:end -->
   </div>
 
   <footer>

@@ -148,7 +148,45 @@
 
   footer{border-top:1px solid var(--line);padding:26px 40px;text-align:center;font-size:13px;color:var(--ink-soft);}
   footer a{color:var(--gold-dark);font-weight:600;}
+  /* מדריך card - single, wide */
+  .gem-link-card-wide{
+    display:flex;align-items:center;gap:20px;
+    background:linear-gradient(135deg,#4a3418,#6b4a1f);
+    border:1px solid var(--line);border-radius:16px;
+    box-shadow:var(--shadow);padding:26px 28px;margin-bottom:8px;
+    transition:transform .18s ease, box-shadow .18s ease;
+  }
+  .gem-link-card-wide:hover{transform:translateY(-3px);box-shadow:0 16px 36px rgba(30,38,52,.2);}
+  .gem-link-icon-wide{
+    flex-shrink:0;width:56px;height:56px;border-radius:14px;
+    background:rgba(224,182,84,.22);display:flex;align-items:center;justify-content:center;color:#e0b654;
+  }
+  .gem-link-icon-wide svg{width:28px;height:28px;}
+  .gem-link-body-wide{flex:1;}
+  .gem-link-title-wide{font-family:'Frank Ruhl Libre',serif;font-weight:700;font-size:19px;color:#f7f3e8;margin-bottom:5px;}
+  .gem-link-desc-wide{font-size:13.5px;color:#e4d9c3;line-height:1.6;}
+  .gem-link-arrow-wide{flex-shrink:0;width:22px;height:22px;color:#e0b654;}
 </style>
+<!-- yt-shorts-css:start -->
+<style>
+  .yt-shorts{margin-top:34px;}
+  .yt-shorts-head{font-family:'Frank Ruhl Libre',serif;font-weight:700;font-size:22px;color:#1e2a3d;margin-bottom:6px;}
+  .yt-shorts-sub{font-size:14px;color:#6b6457;margin-bottom:16px;}
+  .yt-shorts-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;}
+  @media (max-width:760px){ .yt-shorts-grid{grid-template-columns:1fr;} }
+  .yt-card{display:flex;align-items:center;gap:14px;text-decoration:none;
+    background:linear-gradient(135deg,#1e2a3d,#2c3d55);border:1px solid rgba(201,151,31,.25);
+    border-radius:14px;padding:16px 18px;box-shadow:0 8px 22px rgba(30,38,52,.12);
+    transition:transform .18s ease, box-shadow .18s ease;}
+  .yt-card:hover{transform:translateY(-3px);box-shadow:0 14px 30px rgba(30,38,52,.2);}
+  .yt-card-icon{flex-shrink:0;width:42px;height:42px;border-radius:10px;background:rgba(201,151,31,.18);
+    display:flex;align-items:center;justify-content:center;color:#c9971f;}
+  .yt-card-icon svg{width:22px;height:22px;}
+  .yt-card-body{flex:1;min-width:0;}
+  .yt-card-title{font-family:'Heebo',sans-serif;font-weight:600;font-size:15px;line-height:1.45;color:#f7f3e8;margin-bottom:3px;}
+  .yt-card-desc{font-size:12.5px;color:#c3cad6;}
+</style>
+<!-- yt-shorts-css:end -->
 </head>
 <body>
 
@@ -163,7 +201,7 @@
   <div class="page-hero">
     <div class="tag"><span class="dot"></span> יחידה 9</div>
     <h1>כתובות IPv4 וחלוקה לתת-רשתות</h1>
-    <p>כל מכשיר ברשת צריך כתובת. ביחידה זו נכיר את מבנה כתובת ה-IPv4, את חלק הרשת וחלק המארח, את מסכת תת-הרשת, את המחלקות ואת הכתובות הפרטיות, ונלמד לחשב תתי-רשתות פשוטות ולתכנן סכמת כתובות לרשת. תוכן היחידה יעלה בקרוב.</p>
+    <p>כל מכשיר ברשת צריך כתובת. ביחידה זו נכיר את מבנה כתובת ה-IPv4, את חלק הרשת וחלק המארח, את מסכת תת-הרשת, את המחלקות ואת הכתובות הפרטיות, ונלמד לחשב תתי-רשתות פשוטות ולתכנן סכמת כתובות לרשת. מטה תמצאו מדריך לימוד אינטראקטיבי שמלווה אתכם בחישוב תתי-רשתות, לצד מצגת, סרטון הסבר ואוסף שאלות לחזרה. החלק על כתובות פרטיות וכתובות מיוחדות יעלה בקרוב.</p>
   </div>
 
   <div class="unit-wrap">
@@ -171,23 +209,79 @@
       מבנה הכתובת (32 ביט) · חלק הרשת (Net ID) וחלק המארח (Host ID) · מסכת תת-רשת (Subnet Mask) וסימון Prefix (/8, /16, /24) · מחלקות A–E · כתובות פרטיות (RFC 1918) מול ציבוריות · Unicast, Broadcast, Multicast · כתובות מיוחדות: Loopback ו-APIPA · חישוב תתי-רשתות פשוטות: כתובת רשת, כתובת שידור וטווח כתובות תקין.
     </div>
 
-    <div class="block-label">מדריכי לימוד אינטראקטיביים</div>
-    <div class="soon-block">
-      <div class="soon-title">מדריכי הלימוד יעלו בקרוב</div>
-      <div class="soon-desc">שיחות מודרכות עם מאיה, עם הקראה, יתווספו כאן.</div>
-    </div>
+    <div class="block-label">מדריך לימוד — מנחה היחידה</div>
+    <a class="gem-link-card-wide" href="18-madrich-subnetting.html">
+      <div class="gem-link-icon-wide"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 2l2.4 6.6L21 11l-6.6 2.4L12 20l-2.4-6.6L3 11l6.6-2.4L12 2z"/></svg></div>
+      <div class="gem-link-body-wide">
+        <div class="gem-link-title-wide">עידו — מהנדס תשתיות הרשת הארגונית</div>
+        <div class="gem-link-desc-wide">מלווה אתכם בתכנון חלוקת רשת ארגונית: אנטומיית כתובת IP, מחלקות ו-CIDR, מנגנון ההשאלה הבינארית, 4 שלבי החישוב, תרגול מקרי בוחן, ו-VLSM. מדריך לימוד אינטראקטיבי, עם הקראה. השלב האחרון במדריך, VLSM, הוא העשרה מעבר לתכנית של כיתה י׳.</div>
+      </div>
+      <div class="gem-link-arrow-wide"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 6l6 6-6 6"/></svg></div>
+    </a>
 
     <div class="block-label">מצגת וסרטון</div>
-    <div class="soon-block">
-      <div class="soon-title">המצגת וסרטון ההסבר יעלו בקרוב</div>
-      <div class="soon-desc">המצגת המלווה וסרטון ההסבר ליחידה יתווספו כאן.</div>
-    </div>
+    <a class="pres-link-card" href="https://notebook.google.com/notebook/9ae11a85-a05f-42fc-b6b4-c95d32ba6cf1/artifact/f5eb5574-9a1e-4813-9cd5-e0b75afb1f27?utm_source=nlm_web_share&utm_medium=google_oo&utm_campaign=art_share_1&utm_content=&utm_smc=nlm_web_share_google_oo_art_share_1_" target="_blank" rel="noopener">
+      <div class="pres-link-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8M12 17v4"/></svg></div>
+      <div class="pres-link-body">
+        <div class="pres-link-title">מצגת — תורת הסבנוט: המדריך המקיף לחישובי רשתות</div>
+        <div class="pres-link-desc">מפירוק כתובות IP ועד ארכיטקטורת VLSM מתקדמת, עם מקרי בוחן מלאים — נפתחת בטאב חדש</div>
+      </div>
+      <div class="pres-link-arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 6l6 6-6 6"/></svg></div>
+    </a>
+    <a class="video-link-card" href="https://notebook.google.com/notebook/9ae11a85-a05f-42fc-b6b4-c95d32ba6cf1/artifact/69fb155d-dd0b-483a-84bc-127af358cf85?utm_source=nlm_web_share&utm_medium=google_oo&utm_campaign=art_share_1&utm_content=&utm_smc=nlm_web_share_google_oo_art_share_1_" target="_blank" rel="noopener">
+      <div class="video-link-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M10 9l5 3-5 3V9z"/></svg></div>
+      <div class="video-link-body">
+        <div class="video-link-title">סרטון הסבר — סבנטינג ו-VLSM</div>
+        <div class="video-link-desc">סרטון ההסבר על כל שלבי היחידה — נפתח בטאב חדש</div>
+      </div>
+      <div class="video-link-arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 6l6 6-6 6"/></svg></div>
+    </a>
 
     <div class="block-label">אוסף שאלות לחזרה</div>
+    <a class="quiz-link-card" href="https://notebook.google.com/notebook/9ae11a85-a05f-42fc-b6b4-c95d32ba6cf1/artifact/3be524fd-cb60-4b86-9cef-5a9e43e547f0?utm_source=nlm_web_share&utm_medium=google_oo&utm_campaign=art_share_1&utm_content=&utm_smc=nlm_web_share_google_oo_art_share_1_" target="_blank" rel="noopener">
+      <div class="quiz-link-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M9.5 9a2.5 2.5 0 115 0c0 1.5-2.5 1.8-2.5 3.5"/><circle cx="12" cy="16.5" r="0.6" fill="currentColor" stroke="none"/><circle cx="12" cy="12" r="9"/></svg></div>
+      <div class="quiz-link-body">
+        <div class="quiz-link-title">אוסף שאלות לחזרה — סבנטינג ו-VLSM</div>
+        <div class="quiz-link-desc">שאלות לבדיקה עצמית על כל נושאי היחידה — נפתח בטאב חדש</div>
+      </div>
+      <div class="quiz-link-arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 6l6 6-6 6"/></svg></div>
+    </a>
+
+    <div class="block-label">בהמשך</div>
     <div class="soon-block">
-      <div class="soon-title">אוסף השאלות לחזרה יעלה בקרוב</div>
-      <div class="soon-desc">שאלות לבדיקה עצמית וחזרה על היחידה יתווספו כאן.</div>
+      <div class="soon-title">כתובות פרטיות וכתובות מיוחדות יעלו בקרוב</div>
+      <div class="soon-desc">כתובות פרטיות (RFC 1918) מול ציבוריות, וכתובות מיוחדות כמו Loopback ו-APIPA, יתווספו כאן.</div>
     </div>
+
+    <!-- yt-shorts:start -->
+    <div class="yt-shorts">
+      <div class="yt-shorts-head">סרטונים קצרים ביוטיוב</div>
+      <div class="yt-shorts-sub">הסברים קצרים מערוץ tikshuv-CCNA על הנושאים של היחידה</div>
+      <div class="yt-shorts-grid">
+        <a class="yt-card" href="https://www.youtube.com/shorts/atSceauu-ac" target="_blank" rel="noopener">
+          <div class="yt-card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M10 9l5 3-5 3V9z" fill="currentColor"/></svg></div>
+          <div class="yt-card-body">
+            <div class="yt-card-title">כתובת IP — רשת, מחשב ומסכת רשת (מחלקות A, B, C)</div>
+            <div class="yt-card-desc">סרטון קצר ביוטיוב — נפתח בטאב חדש</div>
+          </div>
+        </a>
+        <a class="yt-card" href="https://www.youtube.com/shorts/O8wCMFdSISY" target="_blank" rel="noopener">
+          <div class="yt-card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M10 9l5 3-5 3V9z" fill="currentColor"/></svg></div>
+          <div class="yt-card-body">
+            <div class="yt-card-title">בינארי ואוקטט: למה מחשבים מבינים רק 0 ו-1?</div>
+            <div class="yt-card-desc">סרטון קצר ביוטיוב — נפתח בטאב חדש</div>
+          </div>
+        </a>
+        <a class="yt-card" href="https://www.youtube.com/shorts/G9XQvAROQdk" target="_blank" rel="noopener">
+          <div class="yt-card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M10 9l5 3-5 3V9z" fill="currentColor"/></svg></div>
+          <div class="yt-card-body">
+            <div class="yt-card-title">איך הופכים בינארי לעשרוני ולהפך? שיטת הטבלה</div>
+            <div class="yt-card-desc">סרטון קצר ביוטיוב — נפתח בטאב חדש</div>
+          </div>
+        </a>
+      </div>
+    </div>
+    <!-- yt-shorts:end -->
   </div>
 
   <footer>

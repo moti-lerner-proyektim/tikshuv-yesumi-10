@@ -148,7 +148,45 @@
 
   footer{border-top:1px solid var(--line);padding:26px 40px;text-align:center;font-size:13px;color:var(--ink-soft);}
   footer a{color:var(--gold-dark);font-weight:600;}
+  /* מדריך card - single, wide */
+  .gem-link-card-wide{
+    display:flex;align-items:center;gap:20px;
+    background:linear-gradient(135deg,#4a3418,#6b4a1f);
+    border:1px solid var(--line);border-radius:16px;
+    box-shadow:var(--shadow);padding:26px 28px;margin-bottom:8px;
+    transition:transform .18s ease, box-shadow .18s ease;
+  }
+  .gem-link-card-wide:hover{transform:translateY(-3px);box-shadow:0 16px 36px rgba(30,38,52,.2);}
+  .gem-link-icon-wide{
+    flex-shrink:0;width:56px;height:56px;border-radius:14px;
+    background:rgba(224,182,84,.22);display:flex;align-items:center;justify-content:center;color:#e0b654;
+  }
+  .gem-link-icon-wide svg{width:28px;height:28px;}
+  .gem-link-body-wide{flex:1;}
+  .gem-link-title-wide{font-family:'Frank Ruhl Libre',serif;font-weight:700;font-size:19px;color:#f7f3e8;margin-bottom:5px;}
+  .gem-link-desc-wide{font-size:13.5px;color:#e4d9c3;line-height:1.6;}
+  .gem-link-arrow-wide{flex-shrink:0;width:22px;height:22px;color:#e0b654;}
 </style>
+<!-- yt-shorts-css:start -->
+<style>
+  .yt-shorts{margin-top:34px;}
+  .yt-shorts-head{font-family:'Frank Ruhl Libre',serif;font-weight:700;font-size:22px;color:#1e2a3d;margin-bottom:6px;}
+  .yt-shorts-sub{font-size:14px;color:#6b6457;margin-bottom:16px;}
+  .yt-shorts-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;}
+  @media (max-width:760px){ .yt-shorts-grid{grid-template-columns:1fr;} }
+  .yt-card{display:flex;align-items:center;gap:14px;text-decoration:none;
+    background:linear-gradient(135deg,#1e2a3d,#2c3d55);border:1px solid rgba(201,151,31,.25);
+    border-radius:14px;padding:16px 18px;box-shadow:0 8px 22px rgba(30,38,52,.12);
+    transition:transform .18s ease, box-shadow .18s ease;}
+  .yt-card:hover{transform:translateY(-3px);box-shadow:0 14px 30px rgba(30,38,52,.2);}
+  .yt-card-icon{flex-shrink:0;width:42px;height:42px;border-radius:10px;background:rgba(201,151,31,.18);
+    display:flex;align-items:center;justify-content:center;color:#c9971f;}
+  .yt-card-icon svg{width:22px;height:22px;}
+  .yt-card-body{flex:1;min-width:0;}
+  .yt-card-title{font-family:'Heebo',sans-serif;font-weight:600;font-size:15px;line-height:1.45;color:#f7f3e8;margin-bottom:3px;}
+  .yt-card-desc{font-size:12.5px;color:#c3cad6;}
+</style>
+<!-- yt-shorts-css:end -->
 </head>
 <body>
 
@@ -163,7 +201,7 @@
   <div class="page-hero">
     <div class="tag"><span class="dot"></span> יחידה 8</div>
     <h1>מתג ו-VLAN</h1>
-    <p>המתג הוא הלב של הרשת המקומית. ביחידה זו נכיר איך המתג לומד כתובות MAC ובונה את טבלת ה-CAM, מהו VLAN ואיך הוא מפריד את הרשת לחלקים לוגיים, ואת ההבדל בין יציאת Access ליציאת Trunk. תוכן היחידה יעלה בקרוב.</p>
+    <p>המתג הוא הלב של הרשת המקומית. ביחידה זו נכיר איך המתג לומד כתובות MAC ובונה את טבלת ה-CAM, מהו VLAN ואיך הוא מפריד את הרשת לחלקים לוגיים, ואת ההבדל בין יציאת Access ליציאת Trunk. מטה תמצאו מדריך לימוד אינטראקטיבי על עקרונות המיתוג וטבלת ה-CAM, לצד מצגת, סרטון הסבר ואוסף שאלות לחזרה. החלק על VLAN ויציאות Access ו-Trunk יעלה בקרוב.</p>
   </div>
 
   <div class="unit-wrap">
@@ -171,23 +209,100 @@
       תפקיד המתג · תהליך למידת כתובות MAC וטבלת CAM · מהו VLAN ומה תפקידו · הפרדה לוגית של הרשת · יציאות Access ו-Trunk · הגדרת VLANs במתג בסימולטור.
     </div>
 
-    <div class="block-label">מדריכי לימוד אינטראקטיביים</div>
-    <div class="soon-block">
-      <div class="soon-title">מדריכי הלימוד יעלו בקרוב</div>
-      <div class="soon-desc">שיחות מודרכות עם מאיה, עם הקראה, יתווספו כאן.</div>
-    </div>
+    <div class="block-label">מדריך לימוד — מנחה היחידה</div>
+    <a class="gem-link-card-wide" href="17-madrich-mitug-mac.html">
+      <div class="gem-link-icon-wide"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 2l2.4 6.6L21 11l-6.6 2.4L12 20l-2.4-6.6L3 11l6.6-2.4L12 2z"/></svg></div>
+      <div class="gem-link-body-wide">
+        <div class="gem-link-title-wide">דניאל — טכנאי חדר הבקרה של הרשת</div>
+        <div class="gem-link-desc-wide">מזמין אתכם "למשמרת" בחדר הבקרה: אנטומיית כתובת MAC, סוגי תעבורה, טבלת ה-CAM, אלגוריתמי למידה וניתוב, מנגנון ההזדקנות, ותקשורת פיזית. מדריך לימוד אינטראקטיבי, עם הקראה</div>
+      </div>
+      <div class="gem-link-arrow-wide"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 6l6 6-6 6"/></svg></div>
+    </a>
 
     <div class="block-label">מצגת וסרטון</div>
-    <div class="soon-block">
-      <div class="soon-title">המצגת וסרטון ההסבר יעלו בקרוב</div>
-      <div class="soon-desc">המצגת המלווה וסרטון ההסבר ליחידה יתווספו כאן.</div>
-    </div>
+    <a class="pres-link-card" href="https://notebook.google.com/notebook/3a5c81cb-1d22-4dde-b177-b89719cc6f96/artifact/a987f16c-8d67-4522-9636-26685c077ff5?utm_source=nlm_web_share&utm_medium=google_oo&utm_campaign=art_share_1&utm_content=&utm_smc=nlm_web_share_google_oo_art_share_1_" target="_blank" rel="noopener">
+      <div class="pres-link-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8M12 17v4"/></svg></div>
+      <div class="pres-link-body">
+        <div class="pres-link-title">מצגת — אנטומיה של רשת מקומית: חדר הבקרה של המתג</div>
+        <div class="pres-link-desc">המדריך החזותי המלא לכתובות MAC, טבלת ה-CAM ואלגוריתמי המיתוג — נפתחת בטאב חדש</div>
+      </div>
+      <div class="pres-link-arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 6l6 6-6 6"/></svg></div>
+    </a>
+    <a class="video-link-card" href="https://notebook.google.com/notebook/3a5c81cb-1d22-4dde-b177-b89719cc6f96/artifact/e076a35b-018b-4dd7-a817-576115087677?utm_source=nlm_web_share&utm_medium=google_oo&utm_campaign=art_share_1&utm_content=&utm_smc=nlm_web_share_google_oo_art_share_1_" target="_blank" rel="noopener">
+      <div class="video-link-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M10 9l5 3-5 3V9z"/></svg></div>
+      <div class="video-link-body">
+        <div class="video-link-title">סרטון הסבר — עקרונות המיתוג</div>
+        <div class="video-link-desc">סרטון ההסבר על כל שלבי היחידה — נפתח בטאב חדש</div>
+      </div>
+      <div class="video-link-arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 6l6 6-6 6"/></svg></div>
+    </a>
 
     <div class="block-label">אוסף שאלות לחזרה</div>
+    <a class="quiz-link-card" href="https://notebook.google.com/notebook/3a5c81cb-1d22-4dde-b177-b89719cc6f96/artifact/b3b61bb0-3d87-485a-b519-123111dba864?utm_source=nlm_web_share&utm_medium=google_oo&utm_campaign=art_share_1&utm_content=&utm_smc=nlm_web_share_google_oo_art_share_1_" target="_blank" rel="noopener">
+      <div class="quiz-link-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M9.5 9a2.5 2.5 0 115 0c0 1.5-2.5 1.8-2.5 3.5"/><circle cx="12" cy="16.5" r="0.6" fill="currentColor" stroke="none"/><circle cx="12" cy="12" r="9"/></svg></div>
+      <div class="quiz-link-body">
+        <div class="quiz-link-title">אוסף שאלות לחזרה — עקרונות המיתוג</div>
+        <div class="quiz-link-desc">שאלות לבדיקה עצמית על כל נושאי היחידה — נפתח בטאב חדש</div>
+      </div>
+      <div class="quiz-link-arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 6l6 6-6 6"/></svg></div>
+    </a>
+
+    <div class="block-label">בהמשך</div>
     <div class="soon-block">
-      <div class="soon-title">אוסף השאלות לחזרה יעלה בקרוב</div>
-      <div class="soon-desc">שאלות לבדיקה עצמית וחזרה על היחידה יתווספו כאן.</div>
+      <div class="soon-title">חלק ה-VLAN יעלה בקרוב</div>
+      <div class="soon-desc">מהו VLAN והפרדה לוגית של הרשת, יציאות Access ו-Trunk, והגדרת VLANs במתג בסימולטור יתווספו כאן.</div>
     </div>
+
+    <!-- yt-shorts:start -->
+    <div class="yt-shorts">
+      <div class="yt-shorts-head">סרטונים קצרים ביוטיוב</div>
+      <div class="yt-shorts-sub">הסברים קצרים מערוץ tikshuv-CCNA על הנושאים של היחידה</div>
+      <div class="yt-shorts-grid">
+        <a class="yt-card" href="https://www.youtube.com/shorts/ZVDlyKe6RoQ" target="_blank" rel="noopener">
+          <div class="yt-card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M10 9l5 3-5 3V9z" fill="currentColor"/></svg></div>
+          <div class="yt-card-body">
+            <div class="yt-card-title">איך הסוויץ&#x27; לומד לאן לשלוח? טבלת MAC, הצפה ו-Port Security</div>
+            <div class="yt-card-desc">סרטון קצר ביוטיוב — נפתח בטאב חדש</div>
+          </div>
+        </a>
+        <a class="yt-card" href="https://www.youtube.com/shorts/7y1GwebG9Nk" target="_blank" rel="noopener">
+          <div class="yt-card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M10 9l5 3-5 3V9z" fill="currentColor"/></svg></div>
+          <div class="yt-card-body">
+            <div class="yt-card-title">איך סוויץ&#x27; מעביר מסגרת? Store and Forward, Cut-Through ועוד</div>
+            <div class="yt-card-desc">סרטון קצר ביוטיוב — נפתח בטאב חדש</div>
+          </div>
+        </a>
+        <a class="yt-card" href="https://www.youtube.com/shorts/0kJyFdLft0k" target="_blank" rel="noopener">
+          <div class="yt-card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M10 9l5 3-5 3V9z" fill="currentColor"/></svg></div>
+          <div class="yt-card-body">
+            <div class="yt-card-title">מרחב התנגשות מול מרחב שידור: איך סופרים? (האב, סוויץ&#x27; ונתב)</div>
+            <div class="yt-card-desc">סרטון קצר ביוטיוב — נפתח בטאב חדש</div>
+          </div>
+        </a>
+        <a class="yt-card" href="https://www.youtube.com/shorts/L9y1UGaWP_s" target="_blank" rel="noopener">
+          <div class="yt-card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M10 9l5 3-5 3V9z" fill="currentColor"/></svg></div>
+          <div class="yt-card-body">
+            <div class="yt-card-title">האב מול סוויץ&#x27; — מה ההבדל בין רכזת למתג?</div>
+            <div class="yt-card-desc">סרטון קצר ביוטיוב — נפתח בטאב חדש</div>
+          </div>
+        </a>
+        <a class="yt-card" href="https://www.youtube.com/shorts/q0MVBwdiaDg" target="_blank" rel="noopener">
+          <div class="yt-card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M10 9l5 3-5 3V9z" fill="currentColor"/></svg></div>
+          <div class="yt-card-body">
+            <div class="yt-card-title">כתובת MAC — תעודת הזהות של כרטיס הרשת</div>
+            <div class="yt-card-desc">סרטון קצר ביוטיוב — נפתח בטאב חדש</div>
+          </div>
+        </a>
+        <a class="yt-card" href="https://www.youtube.com/shorts/w5nTJxwV1IA" target="_blank" rel="noopener">
+          <div class="yt-card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M10 9l5 3-5 3V9z" fill="currentColor"/></svg></div>
+          <div class="yt-card-body">
+            <div class="yt-card-title">Half ו-Full Duplex ו-CSMA: מה קורה היום בכבל וב-Wi-Fi?</div>
+            <div class="yt-card-desc">סרטון קצר ביוטיוב — נפתח בטאב חדש</div>
+          </div>
+        </a>
+      </div>
+    </div>
+    <!-- yt-shorts:end -->
   </div>
 
   <footer>

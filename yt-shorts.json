@@ -59,6 +59,11 @@
     "17-subnetting-vlsm.html": ["atSceauu-ac", "O8wCMFdSISY", "G9XQvAROQdk"],
     "18-icmp.html": ["gBvT9uR5nQw", "5ZM0sd52stk"],
     "19-shichvat-taavora.html": ["t8rzUvEM2Pc", "F258ITbXNDo"],
-    "20-shichvat-hareshet.html": ["Mh-jjSI35bU", "atSceauu-ac", "xCPWqRuYOgk"]
+    "20-shichvat-hareshet.html": ["Mh-jjSI35bU", "atSceauu-ac", "xCPWqRuYOgk"],
+    "17-vlan-trunk.html": ["ZVDlyKe6RoQ", "7y1GwebG9Nk", "0kJyFdLft0k", "L9y1UGaWP_s", "q0MVBwdiaDg", "w5nTJxwV1IA"],
+    "18-ktovot-ipv4.html": ["atSceauu-ac", "O8wCMFdSISY", "G9XQvAROQdk"],
+    "20-ipv6.html": ["Puv_b6Bz228"],
+    "22-nituv-stati.html": ["Mh-jjSI35bU", "atSceauu-ac", "xCPWqRuYOgk"],
+    "23-itur-takalot.html": ["gBvT9uR5nQw", "5ZM0sd52stk"]
   }
 }
